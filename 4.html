@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTS - Ujian Tengah Semester | Matematika Kelas 7 Semester 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f4f7fa; }
+        
+        nav { background: linear-gradient(135deg, #f57c00, #e65100); padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; max-width: 1000px; margin: 0 auto; }
+        nav ul li a { color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 25px; transition: background 0.3s; font-weight: 500; font-size: 0.95rem; }
+        nav ul li a:hover { background: rgba(255,255,255,0.2); }
+
+        .breadcrumb { max-width: 1000px; margin: 20px auto 0; padding: 0 20px; font-size: 0.9rem; color: #666; }
+        .breadcrumb a { color: #f57c00; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        .chapter-hero { background: linear-gradient(135deg, #f57c00 0%, #e65100 100%); color: #fff; padding: 60px 20px; text-align: center; }
+        .chapter-hero .chap-label { font-size: 1.2rem; opacity: 0.9; letter-spacing: 2px; margin-bottom: 10px; }
+        .chapter-hero h1 { font-size: 2.5rem; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .chapter-hero .chap-desc { max-width: 800px; margin: 0 auto 25px; font-size: 1.1rem; opacity: 0.95; }
+        
+        .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; margin: 5px; border: 1px solid rgba(255,255,255,0.3); }
+        .time-info { margin-top: 15px; font-size: 1rem; opacity: 0.95; font-weight: 500; }
+        .rules-box { background: rgba(255,255,255,0.15); padding: 15px 25px; border-radius: 10px; margin: 20px auto; max-width: 700px; text-align: left; font-size: 0.95rem; }
+        .rules-box ul { margin-left: 20px; margin-top: 8px; }
+
+        .content-area { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .content-card { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 30px; }
+        
+        .content-card h2 { color: #e65100; font-size: 1.6rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #f57c00; display: inline-block; }
+        .content-card h3 { color: #f57c00; font-size: 1.2rem; margin: 25px 0 15px; }
+        
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #e65100; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; font-family: inherit; transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none; border-color: #f57c00; box-shadow: 0 0 0 3px rgba(245,124,0,0.2);
+        }
+
+        .warning { background: #fff3cd; color: #856404; padding: 15px; border-radius: 8px; margin-bottom: 25px; font-weight: 500; border: 1px solid #ffeeba; }
+        .info-note { background: #e3f2fd; color: #0d47a1; padding: 15px; border-radius: 8px; margin-bottom: 25px; border-left: 4px solid #1a73e8; font-size: 0.95rem; }
+        .section-header { background: linear-gradient(135deg, #f57c00, #e65100); color: #fff; padding: 20px; border-radius: 10px; margin-bottom: 25px; text-align: center; }
+        .section-header h3 { color: #fff; margin: 0; font-size: 1.3rem; }
+        .section-header p { margin-top: 8px; opacity: 0.9; font-size: 0.95rem; }
+
+        .question-block { background: #f8f9fa; padding: 25px; border-radius: 10px; margin-bottom: 25px; border-left: 5px solid #f57c00; }
+        .question-block .stimulus { background: #fff8e1; padding: 15px; border-radius: 6px; margin-bottom: 15px; font-style: italic; color: #5d4037; border-left: 3px solid #ffa000; }
+        .question-block p.question-text { font-weight: 600; margin-bottom: 15px; font-size: 1.05rem; line-height: 1.6; }
+        
+        .options label { display: flex; align-items: flex-start; padding: 12px 15px; background: #fff; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s; }
+        .options label:hover { background: #fff3e0; border-color: #f57c00; transform: translateX(5px); }
+        .options input[type="radio"], .options input[type="checkbox"] { margin-right: 12px; margin-top: 3px; accent-color: #f57c00; width: 18px; height: 18px; flex-shrink: 0; }
+        .options label span { flex: 1; line-height: 1.5; }
+
+        /* Benar/Salah */
+        .bs-options { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
+        .bs-options label { justify-content: center; padding: 15px; font-weight: 600; }
+        .bs-options input[type="radio"] { margin-right: 8px; }
+
+        /* Menjodohkan */
+        .match-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; }
+        .match-col { background: #fff; padding: 15px; border-radius: 8px; border: 1px solid #ddd; }
+        .match-col h4 { color: #e65100; margin-bottom: 12px; text-align: center; padding-bottom: 8px; border-bottom: 2px solid #f57c00; }
+        .match-item { padding: 10px; margin-bottom: 8px; background: #f8f9fa; border-radius: 6px; font-size: 0.95rem; }
+        .match-select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.9rem; margin-top: 5px; }
+
+        .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin: 25px 0; }
+        .score-card { background: linear-gradient(135deg, #f57c00, #e65100); color: #fff; padding: 25px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .score-card h3 { font-size: 2.2rem; margin-bottom: 5px; }
+        .score-card p { font-size: 0.95rem; opacity: 0.9; }
+
+        .btn-group { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 30px; }
+        .btn { padding: 12px 25px; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; font-size: 1rem; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: #f57c00; color: #fff; }
+        .btn-primary:hover { background: #e65100; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .btn-success { background: #28a745; color: #fff; }
+        .btn-success:hover { background: #218838; }
+        .btn-warning { background: #ffc107; color: #333; }
+        .btn-warning:hover { background: #e0a800; }
+        .btn-secondary { background: #6c757d; color: #fff; }
+        .btn-secondary:hover { background: #5a6268; }
+        .btn-info { background: #17a2b8; color: #fff; }
+        .btn-info:hover { background: #138496; }
+
+        .bottom-nav { max-width: 900px; margin: 0 auto 40px; padding: 0 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
+        .bottom-nav a { flex: 1; text-align: center; padding: 15px; background: #fff; color: #f57c00; text-decoration: none; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); font-weight: 600; transition: all 0.3s; min-width: 200px; }
+        .bottom-nav a:hover { background: #f57c00; color: #fff; transform: translateY(-2px); }
+
+        footer { background: #e65100; color: #fff; text-align: center; padding: 30px 20px; margin-top: 50px; }
+        footer p { margin-bottom: 5px; opacity: 0.9; }
+        footer .footer-title { font-weight: 600; font-size: 1.1rem; opacity: 1; }
+        footer a { color: #ffcc80; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .chapter-hero h1 { font-size: 1.8rem; }
+            .content-card { padding: 25px; }
+            .bottom-nav { flex-direction: column; }
+            .form-row { grid-template-columns: 1fr; }
+            .score-grid { grid-template-columns: 1fr 1fr; }
+            .match-container { grid-template-columns: 1fr; }
+            .bs-options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#tentang">Tentang Buku</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#penulis">Penulis</a></li>
+            <li><a href="index.html#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="index.html">Beranda</a> | 
+        <a href="index.html#bab">Daftar Bab</a> | 
+        Ujian Tengah Semester
+    </div>
+
+    <header class="chapter-hero">
+        <p class="chap-label">📝 UJIAN TENGAH SEMESTER (UTS)</p>
+        <h1>Ujian Tengah Semester</h1>
+        <p class="chap-desc">
+            Evaluasi komprehensif materi Bab 1 (Bilangan Bulat), Bab 2 (Bilangan Pecahan), 
+            dan Bab 3 (Operasi Bentuk Aljabar). Ujian ini terdiri dari 4 jenis soal untuk mengukur 
+            berbagai tingkat kompetensi siswa.
+        </p>
+        <div>
+            <span class="badge">📋 PG: 20 soal × 5 poin</span>
+            <span class="badge">🔀 PG Kompleks: 10 soal × 5 poin</span>
+            <span class="badge">✔️ Benar/Salah: 5 soal × 5 poin</span>
+            <span class="badge">🔗 Menjodohkan: 5 soal × 5 poin</span>
+        </div>
+        <p class="time-info">Waktu: 120 Menit | Total Skor: 200 poin</p>
+        <div class="rules-box">
+            <strong>📌 Petunjuk Pengerjaan:</strong>
+            <ul>
+                <li>Isi data diri dengan lengkap dan benar sebelum mengerjakan soal.</li>
+                <li><strong>Pilihan Ganda:</strong> Pilih SATU jawaban yang paling tepat.</li>
+                <li><strong>Pilihan Ganda Kompleks:</strong> Pilih LEBIH DARI SATU jawaban yang benar (bisa 2 atau lebih).</li>
+                <li><strong>Benar/Salah:</strong> Tentukan apakah pernyataan BENAR atau SALAH.</li>
+                <li><strong>Menjodohkan:</strong> Cocokkan pernyataan di kolom kiri dengan jawaban di kolom kanan.</li>
+                <li>Periksa kembali jawaban Anda sebelum menyerahkan.</li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="content-area">
+        
+        <!-- Data Siswa -->
+        <div class="content-card">
+            <h2>📋 Data Siswa</h2>
+            <form id="studentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap *</label>
+                        <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nis">NIS (Nomor Induk Siswa) *</label>
+                        <input type="text" id="nis" placeholder="Masukkan NIS" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tanggal">📅 Tanggal Ujian</label>
+                        <input type="date" id="tanggal" value="2026-06-25">
+                    </div>
+                    <div class="form-group">
+                        <label for="sekolah">Sekolah</label>
+                        <input type="text" id="sekolah" value="MTsN 6 Agam">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="kelas">Kelas</label>
+                    <select id="kelas">
+                        <option>VII A</option>
+                        <option>VII B</option>
+                        <option>VII C</option>
+                        <option>VII D</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- BAGIAN A: PILIHAN GANDA (20 SOAL) -->
+        <!-- ============================================= -->
+        <div class="content-card">
+            <div class="section-header">
+                <h3>📋 BAGIAN A — PILIHAN GANDA</h3>
+                <p>20 soal × 5 poin = 100 poin | Pilih SATU jawaban yang paling tepat</p>
+            </div>
+            <p class="info-note">💡 Setiap soal dilengkapi dengan narasi pengantar (stimulus). Bacalah dengan saksama sebelum menjawab.</p>
+            
+            <!-- PG 1 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 1:</strong> Data suhu di lima kota pada pukul 06.00 pagi: Kota A = −3°C, Kota B = 5°C, Kota C = −8°C, Kota D = 2°C, Kota E = −1°C. Pada pukul 12.00, suhu Kota C naik 12°C dan suhu Kota A turun 4°C.
+                </div>
+                <p class="question-text">Selisih suhu Kota B dan Kota D pada pukul 12.00 adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg1" value="a"><span> a) 2°C</span></label>
+                    <label><input type="radio" name="pg1" value="b"><span> b) 3°C</span></label>
+                    <label><input type="radio" name="pg1" value="c"><span> c) 5°C</span></label>
+                    <label><input type="radio" name="pg1" value="d"><span> d) 7°C</span></label>
+                    <label><input type="radio" name="pg1" value="e"><span> e) 10°C</span></label>
+                </div>
+            </div>
+
+            <!-- PG 2 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 2:</strong> Seorang penyelam turun 15 m, lalu turun lagi 8 m, naik 12 m, dan turun lagi 20 m.
+                </div>
+                <p class="question-text">Posisi akhir penyelam dari permukaan laut adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg2" value="a"><span> a) −23 meter</span></label>
+                    <label><input type="radio" name="pg2" value="b"><span> b) −31 meter</span></label>
+                    <label><input type="radio" name="pg2" value="c"><span> c) −43 meter</span></label>
+                    <label><input type="radio" name="pg2" value="d"><span> d) 31 meter</span></label>
+                    <label><input type="radio" name="pg2" value="e"><span> e) −55 meter</span></label>
+                </div>
+            </div>
+
+            <!-- PG 3 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 3:</strong> Dalam kompetisi matematika: benar = 4, salah = −2, tidak dijawab = −1. Fatimah menjawab benar 28 soal, salah 7 soal, dari 40 soal.
+                </div>
+                <p class="question-text">Total skor Fatimah adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg3" value="a"><span> a) 93</span></label>
+                    <label><input type="radio" name="pg3" value="b"><span> b) 98</span></label>
+                    <label><input type="radio" name="pg3" value="c"><span> c) 103</span></label>
+                    <label><input type="radio" name="pg3" value="d"><span> d) 108</span></label>
+                    <label><input type="radio" name="pg3" value="e"><span> e) 112</span></label>
+                </div>
+            </div>
+
+            <!-- PG 4 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 4:</strong> Ibu Aisyah memiliki 7½ kg tepung. Digunakan 2¼ kg untuk bolu, lalu membeli 3¾ kg. Kemudian menggunakan 5⅛ kg untuk roti.
+                </div>
+                <p class="question-text">Sisa tepung Ibu Aisyah adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg4" value="a"><span> a) 3 ⅝ kg</span></label>
+                    <label><input type="radio" name="pg4" value="b"><span> b) 3 ⅞ kg</span></label>
+                    <label><input type="radio" name="pg4" value="c"><span> c) 4 ¼ kg</span></label>
+                    <label><input type="radio" name="pg4" value="d"><span> d) 3 ¾ kg</span></label>
+                    <label><input type="radio" name="pg4" value="e"><span> e) 4 ⅛ kg</span></label>
+                </div>
+            </div>
+
+            <!-- PG 5 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 5:</strong> Toko baju memberikan diskon 30% untuk semua baju, dan diskon tambahan 20% untuk anggota loyal. Harga label baju Rp250.000,00. Ahmad adalah anggota loyal.
+                </div>
+                <p class="question-text">Harga yang harus dibayar Ahmad adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg5" value="a"><span> a) Rp125.000,00</span></label>
+                    <label><input type="radio" name="pg5" value="b"><span> b) Rp140.000,00</span></label>
+                    <label><input type="radio" name="pg5" value="c"><span> c) Rp150.000,00</span></label>
+                    <label><input type="radio" name="pg5" value="d"><span> d) Rp175.000,00</span></label>
+                    <label><input type="radio" name="pg5" value="e"><span> e) Rp200.000,00</span></label>
+                </div>
+            </div>
+
+            <!-- PG 6 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 6:</strong> Pak Hasan membagi warisan Rp120.000.000,00 kepada 3 anak. Anak pertama ⅓, anak kedua ¼, anak ketiga sisanya.
+                </div>
+                <p class="question-text">Warisan yang diterima anak ketiga adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg6" value="a"><span> a) Rp30.000.000,00</span></label>
+                    <label><input type="radio" name="pg6" value="b"><span> b) Rp40.000.000,00</span></label>
+                    <label><input type="radio" name="pg6" value="c"><span> c) Rp50.000.000,00</span></label>
+                    <label><input type="radio" name="pg6" value="d"><span> d) Rp60.000.000,00</span></label>
+                    <label><input type="radio" name="pg6" value="e"><span> e) Rp70.000.000,00</span></label>
+                </div>
+            </div>
+
+            <!-- PG 7 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 7:</strong> Hasil panen padi (ton): Pak Rudi = 2,45; Pak Yusuf = 2⅖; Pak Amin = 248%; Pak Dedi = 49/20.
+                </div>
+                <p class="question-text">Urutan dari paling sedikit ke paling banyak adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg7" value="a"><span> a) Yusuf, Rudi, Dedi, Amin</span></label>
+                    <label><input type="radio" name="pg7" value="b"><span> b) Dedi, Rudi, Yusuf, Amin</span></label>
+                    <label><input type="radio" name="pg7" value="c"><span> c) Rudi, Yusuf, Amin, Dedi</span></label>
+                    <label><input type="radio" name="pg7" value="d"><span> d) Yusuf, Dedi, Rudi, Amin</span></label>
+                    <label><input type="radio" name="pg7" value="e"><span> e) Amin, Rudi, Dedi, Yusuf</span></label>
+                </div>
+            </div>
+
+            <!-- PG 8 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 8:</strong> Harga buku = p, pensil = q, penggaris = r. Siti membeli 5 buku, 3 pensil, 2 penggaris. Budi membeli 4 buku, 6 pensil, 1 penggaris.
+                </div>
+                <p class="question-text">Selisih pembelian Siti dan Budi adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg8" value="a"><span> a) p − 3q + r</span></label>
+                    <label><input type="radio" name="pg8" value="b"><span> b) p + 3q + r</span></label>
+                    <label><input type="radio" name="pg8" value="c"><span> c) 9p + 9q + 3r</span></label>
+                    <label><input type="radio" name="pg8" value="d"><span> d) p − 3q − r</span></label>
+                    <label><input type="radio" name="pg8" value="e"><span> e) 3p − 3q + r</span></label>
+                </div>
+            </div>
+
+            <!-- PG 9 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 9:</strong> Taman persegi panjang dengan panjang (3x + 4) m dan lebar (2x − 1) m. Pagar dipasang dengan biaya Rp75.000,00/m.
+                </div>
+                <p class="question-text">Biaya total pemasangan pagar adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg9" value="a"><span> a) Rp(750.000x + 450.000),00</span></label>
+                    <label><input type="radio" name="pg9" value="b"><span> b) Rp(150.000x + 450.000),00</span></label>
+                    <label><input type="radio" name="pg9" value="c"><span> c) Rp(750.000x + 225.000),00</span></label>
+                    <label><input type="radio" name="pg9" value="d"><span> d) Rp(300.000x + 450.000),00</span></label>
+                    <label><input type="radio" name="pg9" value="e"><span> e) Rp(750.000x − 225.000),00</span></label>
+                </div>
+            </div>
+
+            <!-- PG 10 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 10:</strong> Lahan persegi sisi x meter dibagi dua. Bagian pertama persegi panjang x × 6 m untuk taman, sisanya untuk pertanian.
+                </div>
+                <p class="question-text">Luas lahan pertanian dan luas taman secara berurutan adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg10" value="a"><span> a) x² − 6x; 6x</span></label>
+                    <label><input type="radio" name="pg10" value="b"><span> b) x(x − 6); 6x</span></label>
+                    <label><input type="radio" name="pg10" value="c"><span> c) x² + 6x; x(x + 6)</span></label>
+                    <label><input type="radio" name="pg10" value="d"><span> d) x² − 6x; x · 6</span></label>
+                    <label><input type="radio" name="pg10" value="e"><span> e) x(x + 6); 6(x + 1)</span></label>
+                </div>
+            </div>
+
+            <!-- PG 11 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 11:</strong> Siswa menabung: minggu 1 = Rp50.000,00, setiap minggu berikutnya 1,5 kali minggu sebelumnya. Setelah 4 minggu, diambil ⅔ untuk buku.
+                </div>
+                <p class="question-text">Sisa tabungan siswa adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg11" value="a"><span> a) Rp135.417,00</span></label>
+                    <label><input type="radio" name="pg11" value="b"><span> b) Rp203.125,00</span></label>
+                    <label><input type="radio" name="pg11" value="c"><span> c) Rp270.833,00</span></label>
+                    <label><input type="radio" name="pg11" value="d"><span> d) Rp406.250,00</span></label>
+                    <label><input type="radio" name="pg11" value="e"><span> e) Rp150.000,00</span></label>
+                </div>
+            </div>
+
+            <!-- PG 12 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 12:</strong> Usaha tas: pendapatan = 50.000x, biaya tetap = 150.000, biaya per tas = 20.000.
+                </div>
+                <p class="question-text">Keuntungan dan minimal tas agar tidak rugi adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg12" value="a"><span> a) 30.000x − 150.000; 5 tas</span></label>
+                    <label><input type="radio" name="pg12" value="b"><span> b) 30.000x + 150.000; 5 tas</span></label>
+                    <label><input type="radio" name="pg12" value="c"><span> c) 70.000x − 150.000; 3 tas</span></label>
+                    <label><input type="radio" name="pg12" value="d"><span> d) 30.000x − 150.000; 4 tas</span></label>
+                    <label><input type="radio" name="pg12" value="e"><span> e) 20.000x − 150.000; 7 tas</span></label>
+                </div>
+            </div>
+
+            <!-- PG 13 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 13:</strong> Siswa menghitung 25 × 37 + 25 × 63 dengan cepat tanpa kalkulator.
+                </div>
+                <p class="question-text">Sifat yang digunakan dan hasilnya adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg13" value="a"><span> a) Komutatif; 2.500</span></label>
+                    <label><input type="radio" name="pg13" value="b"><span> b) Asosiatif; 2.500</span></label>
+                    <label><input type="radio" name="pg13" value="c"><span> c) Distributif; 2.500</span></label>
+                    <label><input type="radio" name="pg13" value="d"><span> d) Distributif; 1.000</span></label>
+                    <label><input type="radio" name="pg13" value="e"><span> e) Identitas; 2.500</span></label>
+                </div>
+            </div>
+
+            <!-- PG 14 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 14:</strong> Tiga botol: A = ⅖ liter, B = 0,45 liter, C = 42% liter. Dituangkan ke wadah 1,5 liter.
+                </div>
+                <p class="question-text">Pernyataan yang benar adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg14" value="a"><span> a) Muat, sisa 0,25 liter</span></label>
+                    <label><input type="radio" name="pg14" value="b"><span> b) Muat, sisa 0,23 liter</span></label>
+                    <label><input type="radio" name="pg14" value="c"><span> c) Tidak muat, kelebihan 0,25 liter</span></label>
+                    <label><input type="radio" name="pg14" value="d"><span> d) Isi botol A dan B sama</span></label>
+                    <label><input type="radio" name="pg14" value="e"><span> e) Botol C berisi paling banyak</span></label>
+                </div>
+            </div>
+
+            <!-- PG 15 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 15:</strong> Ruangan persegi sisi (x + 3) meter. Luas dihitung dengan identitas aljabar.
+                </div>
+                <p class="question-text">Bentuk aljabar luas dan nilai luas jika x = 7 adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg15" value="a"><span> a) x² + 9; 58 m²</span></label>
+                    <label><input type="radio" name="pg15" value="b"><span> b) x² + 6x + 9; 100 m²</span></label>
+                    <label><input type="radio" name="pg15" value="c"><span> c) x² + 3x + 9; 79 m²</span></label>
+                    <label><input type="radio" name="pg15" value="d"><span> d) 2x + 6; 20 m²</span></label>
+                    <label><input type="radio" name="pg15" value="e"><span> e) x² + 6x + 9; 79 m²</span></label>
+                </div>
+            </div>
+
+            <!-- PG 16 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 16:</strong> Suhu 5 hari: 28°C, 26°C, 24°C, 22°C, 20°C. Pola turun 2°C/hari.
+                </div>
+                <p class="question-text">Suhu hari ke-15 dan rata-rata hari 1-5 adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg16" value="a"><span> a) 8°C; 24°C</span></label>
+                    <label><input type="radio" name="pg16" value="b"><span> b) 10°C; 24°C</span></label>
+                    <label><input type="radio" name="pg16" value="c"><span> c) 8°C; 25°C</span></label>
+                    <label><input type="radio" name="pg16" value="d"><span> d) 10°C; 22°C</span></label>
+                    <label><input type="radio" name="pg16" value="e"><span> e) 6°C; 24°C</span></label>
+                </div>
+            </div>
+
+            <!-- PG 17 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 17:</strong> Nilai siswa: Matematika 85%, IPA 4/5, B. Indonesia 0,78, IPS 79%.
+                </div>
+                <p class="question-text">Urutan dari nilai tertinggi ke terendah adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg17" value="a"><span> a) Matematika, IPA, IPS, B. Indonesia</span></label>
+                    <label><input type="radio" name="pg17" value="b"><span> b) Matematika, B. Indonesia, IPS, IPA</span></label>
+                    <label><input type="radio" name="pg17" value="c"><span> c) IPA, Matematika, B. Indonesia, IPS</span></label>
+                    <label><input type="radio" name="pg17" value="d"><span> d) Matematika, IPS, IPA, B. Indonesia</span></label>
+                    <label><input type="radio" name="pg17" value="e"><span> e) IPA, B. Indonesia, Matematika, IPS</span></label>
+                </div>
+            </div>
+
+            <!-- PG 18 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 18:</strong> Taman persegi panjang panjang (2x + 3) m, lebar (x + 2) m. Keliling = 40 m.
+                </div>
+                <p class="question-text">Nilai x dan luas taman adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg18" value="a"><span> a) x = 5; luas = 91 m²</span></label>
+                    <label><input type="radio" name="pg18" value="b"><span> b) x = 4; luas = 66 m²</span></label>
+                    <label><input type="radio" name="pg18" value="c"><span> c) x = 5; luas = 78 m²</span></label>
+                    <label><input type="radio" name="pg18" value="d"><span> d) x = 6; luas = 120 m²</span></label>
+                    <label><input type="radio" name="pg18" value="e"><span> e) x = 4; luas = 80 m²</span></label>
+                </div>
+            </div>
+
+            <!-- PG 19 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 19:</strong> Perhatikan pernyataan:
+                    <ol style="margin-top:8px; margin-left:20px;">
+                        <li>(i) −15 + 25 ÷ 5 = −10</li>
+                        <li>(ii) 2/3 + 3/4 = 17/12</li>
+                        <li>(iii) (x + 2)² = x² + 4x + 4</li>
+                        <li>(iv) −3 × (−4) + 2 = 14</li>
+                    </ol>
+                </div>
+                <p class="question-text">Pernyataan yang BENAR ditunjukkan oleh nomor...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg19" value="a"><span> a) (i) dan (ii)</span></label>
+                    <label><input type="radio" name="pg19" value="b"><span> b) (i), (ii), dan (iv)</span></label>
+                    <label><input type="radio" name="pg19" value="c"><span> c) (ii) dan (iii)</span></label>
+                    <label><input type="radio" name="pg19" value="d"><span> d) (i), (ii), (iii), dan (iv)</span></label>
+                    <label><input type="radio" name="pg19" value="e"><span> e) (iii) dan (iv)</span></label>
+                </div>
+            </div>
+
+            <!-- PG 20 -->
+            <div class="question-block">
+                <div class="stimulus">
+                    <strong>Stimulus 20:</strong> Bahan bangunan: semen 5¼ ton, pasir 3,5 ton, bata 7⅔ ton, besi 2⅝ ton. Anggaran 18 ton.
+                </div>
+                <p class="question-text">Analisis yang paling tepat adalah...</p>
+                <div class="options">
+                    <label><input type="radio" name="pg20" value="a"><span> a) Anggaran cukup, sisa 0,417 ton</span></label>
+                    <label><input type="radio" name="pg20" value="b"><span> b) Anggaran kurang, kekurangan 0,417 ton</span></label>
+                    <label><input type="radio" name="pg20" value="c"><span> c) Anggaran cukup, sisa 0,583 ton</span></label>
+                    <label><input type="radio" name="pg20" value="d"><span> d) Anggaran kurang, kekurangan 0,583 ton</span></label>
+                    <label><input type="radio" name="pg20" value="e"><span> e) Anggaran pas, tidak ada sisa</span></label>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- BAGIAN B: PILIHAN GANDA KOMPLEKS (10 SOAL) -->
+        <!-- ============================================= -->
+        <div class="content-card">
+            <div class="section-header">
+                <h3>🔀 BAGIAN B — PILIHAN GANDA KOMPLEKS</h3>
+                <p>10 soal × 5 poin = 50 poin | Pilih LEBIH DARI SATU jawaban yang benar</p>
+            </div>
+            <p class="info-note">💡 Pada setiap soal, dapat terdapat 2 atau lebih jawaban yang benar. Centang semua jawaban yang Anda anggap benar.</p>
+
+            <!-- PGK 1 -->
+            <div class="question-block">
+                <p class="question-text">Soal 1. Manakah yang merupakan BILANGAN BULAT NEGATIF? (Pilih semua yang benar)</p>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk1" value="a"><span> a) −7</span></label>
+                    <label><input type="checkbox" name="pgk1" value="b"><span> b) 0</span></label>
+                    <label><input type="checkbox" name="pgk1" value="c"><span> c) −15</span></label>
+                    <label><input type="checkbox" name="pgk1" value="d"><span> d) 3</span></label>
+                    <label><input type="checkbox" name="pgk1" value="e"><span> e) −100</span></label>
+                </div>
+            </div>
+
+            <!-- PGK 2 -->
+            <div class="question-block">
+                <p class="question-text">Soal 2. Manakah pernyataan yang BENAR tentang operasi bilangan bulat?</p>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk2" value="a"><span> a) (−5) × (−4) = 20</span></label>
+                    <label><input type="checkbox" name="pgk2" value="b"><span> b) (−12) ÷ 3 = −4</span></label>
+                    <label><input type="checkbox" name="pgk2" value="c"><span> c) (−8) + (−5) = −3</span></label>
+                    <label><input type="checkbox" name="pgk2" value="d"><span> d) 15 − (−7) = 22</span></label>
+                    <label><input type="checkbox" name="pgk2" value="e"><span> e) (−6) × 4 = −24</span></label>
+                </div>
+            </div>
+
+            <!-- PGK 3 -->
+            <div class="question-block">
+                <p class="question-text">Soal 3. Manakah pecahan yang SENILAI dengan 2/5?</p>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk3" value="a"><span> a) 4/10</span></label>
+                    <label><input type="checkbox" name="pgk3" value="b"><span> b) 6/15</span></label>
+                    <label><input type="checkbox" name="pgk3" value="c"><span> c) 0,4</span></label>
+                    <label><input type="checkbox" name="pgk3" value="d"><span> d) 40%</span></label>
+                    <label><input type="checkbox" name="pgk3" value="e"><span> e) 5/2</span></label>
+                </div>
+            </div>
+
+            <!-- PGK 4 -->
+            <div class="question-block">
+                <p class="question-text">Soal 4. Manakah hasil operasi pecahan berikut yang BENAR?</p>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk4" value="a"><span> a) 1/2 + 1/3 = 5/6</span></label>
+                    <label><input type="checkbox" name="pgk4" value="b"><span> b) 2/3 × 3/4 = 1/2</span></label>
+                    <label><input type="checkbox" name="pgk4" value="c"><span> c) 3/4 ÷ 1/2 = 3/2</span></label>
+                    <label><input type="checkbox" name="pgk4" value="d"><span> d) 5/6 − 1/3 = 1/2</span></label>
+                    <label><input type="checkbox" name="pgk4" value="e"><span> e) 2/5 + 3/5 = 5/10</span></label>
+                </div>
+            </div>
+
+            <!-- PGK 5 -->
+            <div class="question-block">
+                <p class="question-text">Soal 5. Pada bentuk aljabar 5x² − 3x + 7, manakah pernyataan yang BENAR?</p>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk5" value="a"><span> a) Koefisien x² adalah 5</span></label>
+                    <label><input type="checkbox" name="pgk5" value="b"><span> b) Variabelnya adalah x</span></label>
+                    <label><input type="checkbox" name="pgk5" value="c"><span> c) Konstantanya adalah 7</span></label>
+                    <label><input type="checkbox" name="pgk5" value="d"><span> d) Bentuk aljabar tersebut terdiri dari 2 suku</span></label>
+                    <label><input type="checkbox" name="pgk5" value="e"><span> e) Koefisien x adalah −3</span></label>
+                </div>
+            </div>
+
+            <!-- PGK 6 -->
+            <div class="question-block">
+                <p class="question-text">Soal 6. Manakah pasangan suku yang SEJENIS?</p>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk6" value="a"><span> a) 3x dan 5x</span></label>
+                    <label><input type="checkbox" name="pgk6" value="b"><span> b) 2x² dan 4x</span></label>
+                    <label><input type="checkbox" name="pgk6" value="c"><span> c) −7y dan 10y</span></label>
+                    <label><input type="checkbox" name="pgk6" value="d"><span> d) 5ab dan −2ab</span></label>
+                    <label><input type="checkbox" name="pgk6" value="e"><span> e) 3x² dan 3x³</span></label>
+                </div>
+            </div>
+
+            <!-- PGK 7 -->
+            <div class="question-block">
+                <p class="question-text">Soal 7. Manakah hasil perkalian bentuk aljabar berikut yang BENAR?</p>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk7" value="a"><span> a) (x + 2)(x + 3) = x² + 5x + 6</span></label>
+                    <label><input type="checkbox" name="pgk7" value="b"><span> b) (x − 3)² = x² − 6x + 9</span></label>
+                    <label><input type="checkbox" name="pgk7" value="c"><span> c) (x + 4)(x − 4) = x² − 16</span></label>
+                    <label><input type="checkbox" name="pgk7" value="d"><span> d) 3(2x − 5) = 6x − 5</span></label>
+                    <label><input type="checkbox" name="pgk7" value="e"><span> e) (2x + 1)² = 4x² + 4x + 1</span></label>
+                </div>
+            </div>
+
+            <!-- PGK 8 -->
+            <div class="question-block">
+                <p class="question-text">Soal 8. Manakah faktorisasi yang BENAR?</p>
+                <div class="options">
+                    <label><input type="checkbox" name="pgk8" value="a"><span> a) 6x + 9 = 3(2x + 3)</span></label>
+                    <label><input type="checkbox" name="pgk8" value="b"><span> b) x² − 25 = (x + 5)(x − 5)</span></label>
+                    <label><input type="checkbox" name="pgk8" value="c"><span> c) x² + 5x + 6 = (x + 2)(x + 3)</span></label>
+                    <label><input type="checkbox" name="pgk8" value="d"><span> d) x² − 9 = (x − 9)(x + 1)</span></label>
+                    <label><input type="checkbox" name="pgk8" value="e"><span> e) 4x − 12 = 4(x − 3)</span></label>
+                </div>
+            </div>
+
+            <!-- PGK 9 -->
+            <div class="question-block">
+                <p class="question-text">Soal 9. Manakah penerapan bilangan bulat negatif dalam kehidupan sehari-hari?</p>
+                <div class="options">
+                    <label><input type

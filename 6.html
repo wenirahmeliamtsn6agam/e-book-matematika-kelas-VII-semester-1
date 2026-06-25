@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 5 - Persamaan dan Pertidaksamaan Linear Satu Variabel | Matematika Kelas 7 Semester 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f4f7fa; }
+        
+        nav { background: linear-gradient(135deg, #1a73e8, #0d47a1); padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; max-width: 1000px; margin: 0 auto; }
+        nav ul li a { color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 25px; transition: background 0.3s; font-weight: 500; font-size: 0.95rem; }
+        nav ul li a:hover { background: rgba(255,255,255,0.2); }
+
+        .breadcrumb { max-width: 1000px; margin: 20px auto 0; padding: 0 20px; font-size: 0.9rem; color: #666; }
+        .breadcrumb a { color: #1a73e8; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        .chapter-hero { background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%); color: #fff; padding: 60px 20px; text-align: center; }
+        .chapter-hero .chap-label { font-size: 1.2rem; opacity: 0.9; letter-spacing: 2px; margin-bottom: 10px; }
+        .chapter-hero h1 { font-size: 2.5rem; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .chapter-hero .chap-desc { max-width: 700px; margin: 0 auto 25px; font-size: 1.1rem; opacity: 0.9; }
+        
+        .action-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+        .action-buttons a { display: inline-block; padding: 10px 25px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 30px; font-weight: 600; transition: all 0.3s; border: 2px solid transparent; }
+        .action-buttons a:hover { background: #fff; color: #1a73e8; border-color: #fff; }
+        .action-buttons a.primary { background: #fff; color: #1a73e8; }
+        .action-buttons a.primary:hover { background: transparent; color: #fff; border-color: #fff; }
+
+        .content-area { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .content-card { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 30px; }
+        
+        .content-card h2 { color: #0d47a1; font-size: 1.6rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #1a73e8; display: inline-block; }
+        .content-card h3 { color: #1a73e8; font-size: 1.2rem; margin: 25px 0 15px; }
+        .content-card p { margin-bottom: 15px; text-align: justify; font-size: 1.05rem; }
+        .content-card ul, .content-card ol { margin: 15px 0 15px 25px; }
+        .content-card li { margin-bottom: 10px; font-size: 1.02rem; }
+        
+        .math-formula { background: #f8f9fa; padding: 15px; border-left: 4px solid #1a73e8; margin: 20px 0; font-family: 'Courier New', monospace; font-size: 1.1rem; color: #0d47a1; border-radius: 4px; }
+        
+        .info-box { background: #e3f2fd; border: 1px solid #90caf9; padding: 25px; border-radius: 10px; margin-top: 30px; }
+        .info-box h3 { color: #0d47a1; margin-top: 0; display: flex; align-items: center; gap: 10px; }
+        .info-box ul { margin-left: 20px; }
+
+        .example-box { background: #fff8e1; border-left: 4px solid #ffa000; padding: 20px; margin: 20px 0; border-radius: 6px; }
+        .example-box strong { color: #e65100; }
+
+        .warning-box { background: #ffebee; border-left: 4px solid #c62828; padding: 20px; margin: 20px 0; border-radius: 6px; }
+        .warning-box strong { color: #b71c1c; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        table th { background: #1a73e8; color: #fff; }
+        table tr:nth-child(even) { background: #f9f9f9; }
+
+        .bottom-nav { max-width: 900px; margin: 0 auto 40px; padding: 0 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
+        .bottom-nav a { flex: 1; text-align: center; padding: 15px; background: #fff; color: #1a73e8; text-decoration: none; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); font-weight: 600; transition: all 0.3s; min-width: 200px; }
+        .bottom-nav a:hover { background: #1a73e8; color: #fff; transform: translateY(-2px); }
+
+        footer { background: #0d47a1; color: #fff; text-align: center; padding: 30px 20px; margin-top: 50px; }
+        footer p { margin-bottom: 5px; opacity: 0.9; }
+        footer .footer-title { font-weight: 600; font-size: 1.1rem; opacity: 1; }
+        footer a { color: #90caf9; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .chapter-hero h1 { font-size: 1.8rem; }
+            .content-card { padding: 25px; }
+            .bottom-nav { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#tentang">Tentang Buku</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#penulis">Penulis</a></li>
+            <li><a href="index.html#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="index.html">Beranda</a> | 
+        <a href="index.html#bab">Daftar Bab</a> | 
+        <a href="index.html#penulis">Penulis</a>
+    </div>
+
+    <header class="chapter-hero">
+        <p class="chap-label">BAB 5</p>
+        <h1>Persamaan dan Pertidaksamaan Linear Satu Variabel</h1>
+        <p class="chap-desc">
+            Memahami konsep kalimat terbuka, persamaan linear satu variabel (PLSV), 
+            pertidaksamaan linear satu variabel (PtLSV), serta cara menyelesaikan 
+            dan menerapkannya dalam masalah kehidupan sehari-hari.
+        </p>
+        <div class="action-buttons">
+            <a href="index.html" class="primary">🏠 Beranda</a>
+            <a href="uji-formatif-5.html">📝 Uji Formatif Bab 5</a>
+            <a href="6.html" class="primary">Bab Selanjutnya →</a>
+        </div>
+    </header>
+
+    <main class="content-area">
+        <div class="content-card">
+            <h2>A. Kalimat Terbuka dan Kalimat Tertutup</h2>
+            <p>
+                Sebelum mempelajari persamaan dan pertidaksamaan, kita perlu memahami terlebih dahulu 
+                tentang <strong>kalimat terbuka</strong> dan <strong>kalimat tertutup</strong>.
+            </p>
+            <h3>1. Kalimat Tertutup</h3>
+            <p>
+                <strong>Kalimat tertutup</strong> adalah kalimat matematika yang dapat ditentukan 
+                nilai kebenarannya (benar atau salah).
+            </p>
+            <div class="example-box">
+                <strong>Contoh:</strong><br>
+                • "5 + 3 = 8" → kalimat tertutup <strong>BERNILAI BENAR</strong><br>
+                • "7 − 2 = 10" → kalimat tertutup <strong>BERNILAI SALAH</strong><br>
+                • "12 adalah bilangan genap" → kalimat tertutup <strong>BERNILAI BENAR</strong>
+            </div>
+
+            <h3>2. Kalimat Terbuka</h3>
+            <p>
+                <strong>Kalimat terbuka</strong> adalah kalimat matematika yang mengandung 
+                <strong>variabel</strong> (peubah) sehingga belum dapat ditentukan nilai kebenarannya 
+                sebelum variabelnya diganti dengan nilai tertentu.
+            </p>
+            <div class="math-formula">
+                Contoh: x + 5 = 12<br>
+                • Jika x = 7 → 7 + 5 = 12 (BENAR)<br>
+                • Jika x = 3 → 3 + 5 = 12 (SALAH)<br>
+                Nilai x yang membuat kalimat menjadi benar disebut <strong>penyelesaian</strong>.
+            </div>
+            <p>
+                <strong>Akar/Penyelesaian</strong> dari kalimat terbuka adalah nilai variabel yang 
+                membuat kalimat tersebut bernilai benar.
+            </p>
+
+            <h2>B. Persamaan Linear Satu Variabel (PLSV)</h2>
+            <p>
+                <strong>Persamaan Linear Satu Variabel (PLSV)</strong> adalah kalimat terbuka yang 
+                memiliki satu variabel dengan pangkat tertinggi variabelnya adalah satu (linear), 
+                dan dihubungkan oleh tanda sama dengan (=).
+            </p>
+            <div class="math-formula">
+                Bentuk umum: ax + b = 0, dengan a ≠ 0<br>
+                atau: ax + b = c
+            </div>
+            <h3>Ciri-ciri PLSV:</h3>
+            <ul>
+                <li>Mengandung satu variabel (misalnya x, y, p, q)</li>
+                <li>Pangkat tertinggi variabel adalah 1 (linear)</li>
+                <li>Menggunakan tanda hubung "=" (sama dengan)</li>
+                <li>Memiliki penyelesaian (nilai variabel yang memenuhi)</li>
+            </ul>
+            <div class="example-box">
+                <strong>Contoh PLSV:</strong><br>
+                • 2x + 3 = 11 ✓ (satu variabel x, pangkat 1, ada tanda =)<br>
+                • 3p − 5 = 2p + 7 ✓<br>
+                • y + 4 = 10 ✓<br><br>
+                <strong>Bukan PLSV:</strong><br>
+                • x² + 2x = 8 ✗ (pangkat tertinggi 2, bukan linear)<br>
+                • x + y = 10 ✗ (ada dua variabel)<br>
+                • 3x > 12 ✗ (menggunakan tanda >, bukan =)
+            </div>
+
+            <h2>C. Menyelesaikan Persamaan Linear Satu Variabel</h2>
+            <p>
+                Menyelesaikan PLSV berarti mencari nilai variabel yang membuat persamaan bernilai benar. 
+                Ada dua cara utama untuk menyelesaikan PLSV:
+            </p>
+
+            <h3>1. Substitusi (Mencoba-coba)</h3>
+            <p>
+                Metode ini dilakukan dengan mencoba beberapa nilai variabel hingga persamaan bernilai benar.
+            </p>
+            <div class="example-box">
+                <strong>Contoh:</strong> Selesaikan x + 4 = 9 dengan substitusi!<br><br>
+                • Coba x = 3 → 3 + 4 = 7 ≠ 9 (salah)<br>
+                • Coba x = 4 → 4 + 4 = 8 ≠ 9 (salah)<br>
+                • Coba x = 5 → 5 + 4 = 9 = 9 (BENAR ✓)<br><br>
+                Jadi, penyelesaiannya adalah <strong>x = 5</strong>.
+            </div>
+
+            <h3>2. Aturan Kesetaraan (Cara Aljabar)</h3>
+            <p>
+                Metode ini menggunakan prinsip kesetaraan: kedua ruas persamaan dapat ditambah, dikurangi, 
+                dikali, atau dibagi dengan bilangan yang sama tanpa mengubah penyelesaiannya.
+            </p>
+            <div class="math-formula">
+                Prinsip Kesetaraan:<br>
+                • Jika a = b, maka a + c = b + c (ditambah ruas yang sama)<br>
+                • Jika a = b, maka a − c = b − c (dikurangi ruas yang sama)<br>
+                • Jika a = b, maka a × c = b × c (dikalikan ruas yang sama)<br>
+                • Jika a = b, maka a ÷ c = b ÷ c (dibagi ruas yang sama, c ≠ 0)
+            </div>
+
+            <div class="example-box">
+                <strong>Contoh 1:</strong> Selesaikan x + 7 = 15!<br><br>
+                <strong>Penyelesaian:</strong><br>
+                x + 7 = 15<br>
+                x + 7 − 7 = 15 − 7 (kedua ruas dikurangi 7)<br>
+                x = <strong>8</strong>
+            </div>
+
+            <div class="example-box">
+                <strong>Contoh 2:</strong> Selesaikan 3x − 5 = 16!<br><br>
+                <strong>Penyelesaian:</strong><br>
+                3x − 5 = 16<br>
+                3x − 5 + 5 = 16 + 5 (kedua ruas ditambah 5)<br>
+                3x = 21<br>
+                3x/3 = 21/3 (kedua ruas dibagi 3)<br>
+                x = <strong>7</strong>
+            </div>
+
+            <div class="example-box">
+                <strong>Contoh 3:</strong> Selesaikan 2x + 3 = 5x − 9!<br><br>
+                <strong>Penyelesaian:</strong><br>
+                2x + 3 = 5x − 9<br>
+                2x − 5x = −9 − 3 (variabel di kiri, konstanta di kanan)<br>
+                −3x = −12<br>
+                −3x/(−3) = −12/(−3)<br>
+                x = <strong>4</strong>
+            </div>
+
+            <div class="example-box">
+                <strong>Contoh 4:</strong> Selesaikan 3(x − 2) = 2(x + 4)!<br><br>
+                <strong>Penyelesaian:</strong><br>
+                3(x − 2) = 2(x + 4)<br>
+                3x − 6 = 2x + 8 (sifat distributif)<br>
+                3x − 2x = 8 + 6<br>
+                x = <strong>14</strong>
+            </div>
+
+            <h3>3. Menyelesaikan PLSV dengan Bentuk Pecahan</h3>
+            <div class="example-box">
+                <strong>Contoh:</strong> Selesaikan ½x + 3 = 7!<br><br>
+                <strong>Penyelesaian:</strong><br>
+                ½x + 3 = 7<br>
+                ½x = 7 − 3<br>
+                ½x = 4<br>
+                x = 4 × 2<br>
+                x = <strong>8</strong>
+            </div>
+
+            <h2>D. Pertidaksamaan Linear Satu Variabel (PtLSV)</h2>
+            <p>
+                <strong>Pertidaksamaan Linear Satu Variabel (PtLSV)</strong> adalah kalimat terbuka yang 
+                memiliki satu variabel dengan pangkat tertinggi satu, dan dihubungkan oleh tanda 
+                pertidaksamaan: <, >, ≤, atau ≥.
+            </p>
+            <div class="math-formula">
+                Tanda Pertidaksamaan:<br>
+                • < : kurang dari<br>
+                • > : lebih dari<br>
+                • ≤ : kurang dari atau sama dengan<br>
+                • ≥ : lebih dari atau sama dengan
+            </div>
+            <div class="example-box">
+                <strong>Contoh PtLSV:</strong><br>
+                • x + 3 > 7 ✓<br>
+                • 2p − 5 ≤ 10 ✓<br>
+                • 3y ≥ 12 ✓<br>
+                • x/2 < 4 ✓
+            </div>
+
+            <h2>E. Menyelesaikan Pertidaksamaan Linear Satu Variabel</h2>
+            <p>
+                Cara menyelesaikan PtLSV mirip dengan PLSV, menggunakan aturan kesetaraan. 
+                Namun, ada <strong>ATURAN PENTING</strong> yang perlu diperhatikan:
+            </p>
+            <div class="warning-box">
+                <strong>⚠️ ATURAN PENTING:</strong><br>
+                Jika kedua ruas pertidaksamaan dikali atau dibagi dengan <strong>bilangan negatif</strong>, 
+                maka <strong>tanda pertidaksamaan harus dibalik</strong>.<br><br>
+                Contoh: jika −2x > 6, maka x < −3 (tanda > berubah menjadi <)
+            </div>
+
+            <div class="example-box">
+                <strong>Contoh 1:</strong> Selesaikan x + 5 > 12!<br><br>
+                <strong>Penyelesaian:</strong><br>
+                x + 5 > 12<br>
+                x + 5 − 5 > 12 − 5<br>
+                x > <strong>7</strong><br><br>
+                Himpunan penyelesaian: {x | x > 7} atau {8, 9, 10, 11, ...}
+            </div>
+
+            <div class="example-box">
+                <strong>Contoh 2:</strong> Selesaikan 3x − 4 ≤ 11!<br><br>
+                <strong>Penyelesaian:</strong><br>
+                3x − 4 ≤ 11<br>
+                3x − 4 + 4 ≤ 11 + 4<br>
+                3x ≤ 15<br>
+                3x/3 ≤ 15/3<br>
+                x ≤ <strong>5</strong><br><br>
+                Himpunan penyelesaian: {x | x ≤ 5} atau {..., 3, 4, 5}
+            </div>
+
+            <div class="example-box">
+                <strong>Contoh 3:</strong> Selesaikan −2x + 6 > 14!<br><br>
+                <strong>Penyelesaian:</strong><br>
+                −2x + 6 > 14<br>
+                −2x + 6 − 6 > 14 − 6<br>
+                −2x > 8<br>
+                −2x/(−2) < 8/(−2) ← <strong>tanda dibalik karena dibagi bilangan negatif</strong><br>
+                x < <strong>−4</strong>
+            </div>
+
+            <h3>Menyatakan Himpunan Penyelesaian pada Garis Bilangan</h3>
+            <p>
+                Himpunan penyelesaian PtLSV dapat digambarkan pada garis bilangan:
+            </p>
+            <ul>
+                <li><strong>Lingkaran terbuka (○):</strong> untuk tanda < atau > (nilai batas tidak termasuk)</li>
+                <li><strong>Lingkaran tertutup (●):</strong> untuk tanda ≤ atau ≥ (nilai batas termasuk)</li>
+            </ul>
+            <div class="math-formula">
+                Contoh: x > 3 digambarkan:<br>
+                ───○━━━━━━━━━━━━━━━>
+                    3
+                
+                Contoh: x ≤ 5 digambarkan:<br>
+                <━━━━━━━━━━━━━━━●───
+                                5
+            </div>
+
+            <h2>F. Penerapan PLSV dan PtLSV dalam Kehidupan Sehari-hari</h2>
+            <p>
+                PLSV dan PtLSV banyak digunakan untuk menyelesaikan masalah sehari-hari. 
+                Langkah-langkah umumnya:
+            </p>
+            <ol>
+                <li>Mengidentifikasi besaran yang belum diketahui dan memisalkannya dengan variabel.</li>
+                <li>Membuat model matematika (persamaan atau pertidaksamaan).</li>
+                <li>Menyelesaikan persamaan/pertidaksamaan.</li>
+                <li>Menafsirkan hasil penyelesaian dalam konteks masalah.</li>
+            </ol>
+
+            <div class="example-box">
+                <strong>Contoh Soal Cerita 1 (PLSV):</strong><br>
+                Umur Ahmad 5 tahun lebih tua dari umur Budi. Jika jumlah umur mereka adalah 27 tahun, 
+                berapakah umur masing-masing?<br><br>
+                <strong>Penyelesaian:</strong><br>
+                Misal umur Budi = x tahun<br>
+                Umur Ahmad = (x + 5) tahun<br>
+                Jumlah umur: x + (x + 5) = 27<br>
+                2x + 5 = 27<br>
+                2x = 22<br>
+                x = 11<br><br>
+                Jadi, umur Budi = <strong>11 tahun</strong>, umur Ahmad = <strong>16 tahun</strong>.
+            </div>
+
+            <div class="example-box">
+                <strong>Contoh Soal Cerita 2 (PtLSV):</strong><br>
+                Seorang pedagang ingin memperoleh keuntungan minimal Rp50.000,00 dari penjualan 20 buah baju. 
+                Jika harga beli setiap baju Rp75.000,00, berapa harga jual minimal setiap baju?<br><br>
+                <strong>Penyelesaian:</strong><br>
+                Misal harga jual per baju = x rupiah<br>
+                Total penjualan = 20x<br>
+                Total pembelian = 20 × 75.000 = 1.500.000<br>
+                Untung = Total penjualan − Total pembelian ≥ 50.000<br>
+                20x − 1.500.000 ≥ 50.000<br>
+                20x ≥ 1.550.000<br>
+                x ≥ 77.500<br><br>
+                Jadi, harga jual minimal setiap baju adalah <strong>Rp77.500,00</strong>.
+            </div>
+
+            <div class="example-box">
+                <strong>Contoh Soal Cerita 3 (PLSV - Konteks Islami):</strong><br>
+                Pak Usman memiliki harta senilai Rp80.000.000,00. Ia ingin mengeluarkan zakat mal sebesar 2,5%. 
+                Setelah berzakat, ia ingin menyisihkan sebagian hartanya untuk biaya pendidikan anak yang besarnya 
+                sama dengan 3 kali besar zakat. Berapakah sisa harta Pak Usman setelah berzakat dan menyisihkan 
+                untuk pendidikan?<br><br>
+                <strong>Penyelesaian:</strong><br>
+                Zakat = 2,5% × Rp80.000.000,00 = Rp2.000.000,00<br>
+                Biaya pendidikan = 3 × Rp2.000.000,00 = Rp6.000.000,00<br>
+                Sisa harta = Rp80.000.000,00 − Rp2.000.000,00 − Rp6.000.000,00<br>
+                Sisa harta = <strong>Rp72.000.000,00</strong>
+            </div>
+
+            <div class="example-box">
+                <strong>Contoh Soal Cerita 4 (PtLSV - Konteks Islami):</strong><br>
+                Seorang muslim wajib membayar zakat fitrah sebesar 2,5 kg beras per jiwa. Jika keluarga Pak Ahmad 
+                terdiri dari 5 jiwa, dan ia memiliki persediaan beras 15 kg, apakah persediaan berasnya cukup 
+                untuk membayar zakat fitrah seluruh keluarganya?<br><br>
+                <strong>Penyelesaian:</strong><br>
+                Misal persediaan beras = x kg<br>
+                Zakat yang harus dibayar = 5 × 2,5 = 12,5 kg<br>
+                Syarat cukup: x ≥ 12,5<br>
+                Karena 15 ≥ 12,5, maka persediaan beras Pak Ahmad <strong>CUKUP</strong> untuk membayar zakat.<br>
+                Sisa beras = 15 − 12,5 = <strong>2,5 kg</strong>
+            </div>
+
+            <h2>G. Rangkuman</h2>
+            <table>
+                <tr>
+                    <th>Konsep</th>
+                    <th>Bentuk Umum</th>
+                    <th>Tanda</th>
+                    <th>Penyelesaian</th>
+                </tr>
+                <tr>
+                    <td>Persamaan Linear Satu Variabel</td>
+                    <td>ax + b = c</td>
+                    <td>= (sama dengan)</td>
+                    <td>Satu nilai tertentu</td>
+                </tr>
+                <tr>
+                    <td>Pertidaksamaan Linear Satu Variabel</td>
+                    <td>ax + b < c atau lainnya</td>
+                    <td><, >, ≤, ≥</td>
+                    <td>Himpunan nilai (range)</td>
+                </tr>
+            </table>
+
+            <h2>H. Penerapan dalam Kehidupan Sehari-hari</h2>
+            <ul>
+                <li><strong>Menghitung Usia:</strong> Menentukan usia seseorang berdasarkan hubungan usia</li>
+                <li><strong>Transaksi Jual Beli:</strong> Menghitung harga, untung, rugi, dan diskon</li>
+                <li><strong>Zakat:</strong> Menghitung nishab dan besar zakat yang harus dikeluarkan</li>
+                <li><strong>Warisan:</strong> Menghitung bagian ahli waris</li>
+                <li><strong>Produksi:</strong> Menentukan target produksi minimal agar tidak rugi</li>
+                <li><strong>Kapasitas:</strong> Menentukan batas maksimum kapasitas kendaraan, ruangan, dll.</li>
+                <li><strong>Waktu:</strong> Menghitung waktu tempuh, waktu kerja, dll.</li>
+            </ul>
+
+            <div class="info-box">
+                <h3>💡 Poin Penting untuk Uji Formatif</h3>
+                <ul>
+                    <li>Pahami perbedaan antara kalimat terbuka dan kalimat tertutup.</li>
+                    <li>Bedakan PLSV (menggunakan tanda =) dengan PtLSV (menggunakan tanda <, >, ≤, ≥).</li>
+                    <li>Kuasai cara menyelesaikan PLSV dengan aturan kesetaraan: tambah, kurang, kali, bagi kedua ruas dengan bilangan yang sama.</li>
+                    <li>Ingat aturan penting: jika PtLSV dikali/dibagi bilangan negatif, tanda pertidaksamaan harus <strong>dibalik</strong>.</li>
+                    <li>Pahami cara menyatakan himpunan penyelesaian pada garis bilangan.</li>
+                    <li>Mampu menerjemahkan masalah sehari-hari ke dalam model matematika PLSV atau PtLSV.</li>
+                    <li>Perhatikan konteks Islami: zakat, warisan, dan transaksi halal dalam soal cerita.</li>
+                </ul>
+                <p style="margin-top: 15px; text-align: center;">
+                    <a href="uji-formatif-5.html" style="display: inline-block; padding: 10px 30px; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 25px; font-weight: 600;">Kerjakan Uji Formatif Bab 5 Sekarang →</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <div class="bottom-nav">
+        <a href="4.html">← Bab Sebelumnya</a>
+        <a href="uji-formatif-5.html">✍️ Uji Formatif Bab 5</a>
+        <a href="6.html">Bab Selanjutnya →</a>
+    </div>
+
+    <footer>
+        <p class="footer-title">Matematika Kelas 7 Semester 1</p>
+        <p>Buku Ajar untuk Madrasah Tsanawiyah</p>
+        <p>© 2026 Weni Rahmelia, S.Pd.I — MTsN 6 Agam</p>
+        <p>Email: <a href="mailto:weni.rahmelia@gmail.com">weni.rahmelia@gmail.com</a></p>
+        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.7;">Hak Cipta Dilindungi</p>
+    </footer>
+
+</body>
+</html>

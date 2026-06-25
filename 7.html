@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 6 - Aritmetika Sosial | Matematika Kelas 7 Semester 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f4f7fa; }
+        
+        nav { background: linear-gradient(135deg, #1a73e8, #0d47a1); padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; max-width: 1000px; margin: 0 auto; }
+        nav ul li a { color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 25px; transition: background 0.3s; font-weight: 500; font-size: 0.95rem; }
+        nav ul li a:hover { background: rgba(255,255,255,0.2); }
+
+        .breadcrumb { max-width: 1000px; margin: 20px auto 0; padding: 0 20px; font-size: 0.9rem; color: #666; }
+        .breadcrumb a { color: #1a73e8; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        .chapter-hero { background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%); color: #fff; padding: 60px 20px; text-align: center; }
+        .chapter-hero .chap-label { font-size: 1.2rem; opacity: 0.9; letter-spacing: 2px; margin-bottom: 10px; }
+        .chapter-hero h1 { font-size: 2.5rem; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .chapter-hero .chap-desc { max-width: 700px; margin: 0 auto 25px; font-size: 1.1rem; opacity: 0.9; }
+        
+        .action-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+        .action-buttons a { display: inline-block; padding: 10px 25px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 30px; font-weight: 600; transition: all 0.3s; border: 2px solid transparent; }
+        .action-buttons a:hover { background: #fff; color: #1a73e8; border-color: #fff; }
+        .action-buttons a.primary { background: #fff; color: #1a73e8; }
+        .action-buttons a.primary:hover { background: transparent; color: #fff; border-color: #fff; }
+
+        .content-area { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .content-card { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 30px; }
+        
+        .content-card h2 { color: #0d47a1; font-size: 1.6rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #1a73e8; display: inline-block; }
+        .content-card h3 { color: #1a73e8; font-size: 1.2rem; margin: 25px 0 15px; }
+        .content-card p { margin-bottom: 15px; text-align: justify; font-size: 1.05rem; }
+        .content-card ul, .content-card ol { margin: 15px 0 15px 25px; }
+        .content-card li { margin-bottom: 10px; font-size: 1.02rem; }
+        
+        .math-formula { background: #f8f9fa; padding: 15px; border-left: 4px solid #1a73e8; margin: 20px 0; font-family: 'Courier New', monospace; font-size: 1.1rem; color: #0d47a1; border-radius: 4px; }
+        
+        .info-box { background: #e3f2fd; border: 1px solid #90caf9; padding: 25px; border-radius: 10px; margin-top: 30px; }
+        .info-box h3 { color: #0d47a1; margin-top: 0; display: flex; align-items: center; gap: 10px; }
+        .info-box ul { margin-left: 20px; }
+
+        .example-box { background: #fff8e1; border-left: 4px solid #ffa000; padding: 20px; margin: 20px 0; border-radius: 6px; }
+        .example-box strong { color: #e65100; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        table th { background: #1a73e8; color: #fff; }
+        table tr:nth-child(even) { background: #f9f9f9; }
+
+        .bottom-nav { max-width: 900px; margin: 0 auto 40px; padding: 0 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
+        .bottom-nav a { flex: 1; text-align: center; padding: 15px; background: #fff; color: #1a73e8; text-decoration: none; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); font-weight: 600; transition: all 0.3s; min-width: 200px; }
+        .bottom-nav a:hover { background: #1a73e8; color: #fff; transform: translateY(-2px); }
+
+        footer { background: #0d47a1; color: #fff; text-align: center; padding: 30px 20px; margin-top: 50px; }
+        footer p { margin-bottom: 5px; opacity: 0.9; }
+        footer .footer-title { font-weight: 600; font-size: 1.1rem; opacity: 1; }
+        footer a { color: #90caf9; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .chapter-hero h1 { font-size: 1.8rem; }
+            .content-card { padding: 25px; }
+            .bottom-nav { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#tentang">Tentang Buku</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#penulis">Penulis</a></li>
+            <li><a href="index.html#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="index.html">Beranda</a> | 
+        <a href="index.html#bab">Daftar Bab</a> | 
+        <a href="index.html#penulis">Penulis</a>
+    </div>
+
+    <header class="chapter-hero">
+        <p class="chap-label">BAB 6</p>
+        <h1>Aritmetika Sosial</h1>
+        <p class="chap-desc">
+            Memahami konsep harga pembelian, penjualan, untung, rugi, persentase untung/rugi, 
+            diskon, bruto, netto, tara, bunga tunggal, tabungan, dan pajak dalam kehidupan sehari-hari.
+        </p>
+        <div class="action-buttons">
+            <a href="index.html" class="primary">🏠 Beranda</a>
+            <a href="uji-formatif-6.html">📝 Uji Formatif Bab 6</a>
+            <a href="7.html" class="primary">Bab Selanjutnya →</a>
+        </div>
+    </header>
+
+    <main class="content-area">
+        <div class="content-card">
+            <h2>A. Pengertian Aritmetika Sosial</h2>
+            <p>
+                <strong>Aritmetika Sosial</strong> adalah penerapan operasi hitung bilangan (terutama pecahan dan persen) 
+                dalam kegiatan sehari-hari yang berkaitan dengan kegiatan ekonomi, seperti jual beli, perdagangan, 
+                perbankan, dan perkoperasian. Konsep aritmetika sosial sangat penting untuk dipahami agar kita 
+                mampu mengelola keuangan dengan bijak dan tidak mudah tertipu dalam transaksi ekonomi.
+            </p>
+            <p>
+                Dalam Islam, kegiatan perdagangan dianjurkan selama dilakukan dengan jujur dan tidak mengandung 
+                unsur riba, gharar (ketidakjelasan), dan maysir (judi). Rasulullah SAW bersabda:
+            </p>
+            <div class="example-box">
+                <em>"Sembilan per sepuluh pintu rezeki ada dalam perdagangan."</em> (HR. Al-Baihaqi)
+            </div>
+
+            <h2>B. Harga Pembelian, Harga Penjualan, Untung, dan Rugi</h2>
+            <h3>1. Harga Pembelian (Modal)</h3>
+            <p>
+                <strong>Harga pembelian</strong> adalah harga perolehan suatu barang dari pedagang besar atau 
+                produsen, sering juga disebut sebagai <em>modal</em>.
+            </p>
+
+            <h3>2. Harga Penjualan</h3>
+            <p>
+                <strong>Harga penjualan</strong> adalah harga yang diterima pedagang dari pembeli saat menjual barang.
+            </p>
+
+            <h3>3. Untung (Laba)</h3>
+            <p>
+                Pedagang dikatakan <strong>untung</strong> jika harga penjualan lebih besar dari harga pembelian.
+            </p>
+            <div class="math-formula">
+                Untung = Harga Penjualan − Harga Pembelian<br>
+                (Jika Harga Penjualan > Harga Pembelian)
+            </div>
+
+            <h3>4. Rugi</h3>
+            <p>
+                Pedagang dikatakan <strong>rugi</strong> jika harga penjualan lebih kecil dari harga pembelian.
+            </p>
+            <div class="math-formula">
+                Rugi = Harga Pembelian − Harga Penjualan<br>
+                (Jika Harga Penjualan < Harga Pembelian)
+            </div>
+
+            <h3>5. Impas (BEP - Break Even Point)</h3>
+            <p>
+                Dikatakan <strong>impas</strong> jika harga penjualan sama dengan harga pembelian.
+            </p>
+            <div class="example-box">
+                <strong>Contoh:</strong><br>
+                Pak Ahmad membeli sekarung beras seharga Rp500.000,00. Kemudian ia menjualnya seharga Rp575.000,00.<br>
+                • Harga Pembelian = Rp500.000,00<br>
+                • Harga Penjualan = Rp575.000,00<br>
+                • Untung = Rp575.000,00 − Rp500.000,00 = <strong>Rp75.000,00</strong>
+            </div>
+
+            <h2>C. Persentase Untung dan Rugi</h2>
+            <p>
+                Persentase untung atau rugi selalu dihitung terhadap <strong>harga pembelian (modal)</strong>.
+            </p>
+            <div class="math-formula">
+                Persen Untung = (Untung / Harga Pembelian) × 100%<br>
+                Persen Rugi = (Rugi / Harga Pembelian) × 100%
+            </div>
+            <p>Dari persentase ini, dapat diturunkan rumus:</p>
+            <div class="math-formula">
+                Untung = (Persen Untung / 100) × Harga Pembelian<br>
+                Rugi = (Persen Rugi / 100) × Harga Pembelian<br>
+                Harga Penjualan = Harga Pembelian + Untung (jika untung)<br>
+                Harga Penjualan = Harga Pembelian − Rugi (jika rugi)
+            </div>
+            <div class="example-box">
+                <strong>Contoh:</strong> Seorang pedagang membeli sepatu seharga Rp200.000,00 dan menjualnya seharga Rp250.000,00.<br>
+                Untung = Rp250.000,00 − Rp200.000,00 = Rp50.000,00<br>
+                Persen Untung = (50.000 / 200.000) × 100% = <strong>25%</strong>
+            </div>
+
+            <h2>D. Diskon (Rabat)</h2>
+            <p>
+                <strong>Diskon</strong> atau <strong>rabat</strong> adalah potongan harga yang diberikan penjual kepada pembeli. 
+                Diskon biasanya dinyatakan dalam persen.
+            </p>
+            <div class="math-formula">
+                Besar Diskon = (Persen Diskon / 100) × Harga Awal<br>
+                Harga Setelah Diskon = Harga Awal − Besar Diskon
+            </div>
+            <div class="example-box">
+                <strong>Contoh:</strong> Sebuah baju dihargai Rp300.000,00. Jika mendapat diskon 20%, maka:<br>
+                Besar Diskon = (20/100) × Rp300.000,00 = Rp60.000,00<br>
+                Harga Setelah Diskon = Rp300.000,00 − Rp60.000,00 = <strong>Rp240.000,00</strong>
+            </div>
+
+            <h2>E. Bruto, Netto, dan Tara</h2>
+            <p>
+                Dalam perdagangan, istilah-istilah berikut sering digunakan:
+            </p>
+            <ul>
+                <li><strong>Bruto:</strong> Berat kotor, yaitu berat barang ditambah berat kemasan (pembungkus).</li>
+                <li><strong>Netto:</strong> Berat bersih, yaitu berat barang saja tanpa kemasan.</li>
+                <li><strong>Tara:</strong> Persentase atau berat kemasan yang dikurangkan dari bruto.</li>
+            </ul>
+            <div class="math-formula">
+                Netto = Bruto − Tara<br>
+                Tara = (Persen Tara / 100) × Bruto<br>
+                Bruto = Netto + Tara
+            </div>
+            <div class="example-box">
+                <strong>Contoh:</strong> Sebuah karung beras memiliki bruto 50 kg dengan tara 2%.<br>
+                Tara = (2/100) × 50 kg = 1 kg<br>
+                Netto = 50 kg − 1 kg = <strong>49 kg</strong>
+            </div>
+
+            <h2>F. Bunga Tunggal dan Tabungan</h2>
+            <h3>1. Bunga Tunggal</h3>
+            <p>
+                <strong>Bunga</strong> adalah jasa yang diberikan oleh bank atau lembaga keuangan kepada penabung 
+                (bunga simpanan) atau yang dibayar oleh peminjam kepada pemberi pinjaman (bunga pinjaman). 
+                Bunga tunggal adalah bunga yang besarnya tetap setiap periode.
+            </p>
+            <div class="math-formula">
+                Bunga = (Suku Bunga / 100) × Modal × Lama Waktu<br>
+                (dengan satuan waktu disesuaikan: tahun, bulan, atau hari)
+            </div>
+
+            <h3>2. Tabungan di Bank</h3>
+            <p>Jika menabung di bank, maka:</p>
+            <div class="math-formula">
+                Bunga per bulan = (Suku Bunga / 100) × Tabungan × (1/12)<br>
+                Saldo akhir = Tabungan + Bunga (jika bunga tidak diambil)
+            </div>
+            <div class="example-box">
+                <strong>Contoh:</strong> Andi menabung di bank sebesar Rp2.000.000,00 dengan bunga 12% per tahun. 
+                Berapa bunga yang diterima Andi setelah 8 bulan?<br><br>
+                Bunga = (12/100) × Rp2.000.000,00 × (8/12) = Rp120.000,00<br>
+                Saldo akhir = Rp2.000.000,00 + Rp120.000,00 = <strong>Rp2.120.000,00</strong>
+            </div>
+
+            <h3>3. Bunga dalam Perspektif Islam</h3>
+            <p>
+                Dalam Islam, praktik <strong>riba</strong> (bunga yang berlebihan dan menzalimi) dilarang. 
+                Sebagai alternatif, dikembangkan sistem perbankan syariah yang menggunakan prinsip bagi hasil 
+                (mudharabah), jual beli (murabahah), dan sewa (ijarah).
+            </p>
+
+            <h2>G. Pajak</h2>
+            <p>
+                <strong>Pajak</strong> adalah iuran wajib yang dipungut oleh pemerintah dari rakyatnya untuk 
+                membiayai pembangunan negara. Dalam kehidupan sehari-hari, kita mengenal beberapa jenis pajak:
+            </p>
+            <ul>
+                <li><strong>Pajak Pertambahan Nilai (PPN):</strong> Pajak atas barang/jasa, saat ini sebesar 11%.</li>
+                <li><strong>Pajak Penghasilan (PPh):</strong> Pajak atas pendapatan seseorang.</li>
+                <li><strong>Pajak Bumi dan Bangunan (PBB):</strong> Pajak atas kepemilikan tanah dan bangunan.</li>
+                <li><strong>Pajak Kendaraan Bermotor:</strong> Pajak atas kepemilikan kendaraan.</li>
+            </ul>
+            <div class="math-formula">
+                Besar Pajak = (Persen Pajak / 100) × Dasar Pengenaan Pajak<br>
+                Harga Setelah Pajak = Harga Sebelum Pajak + Besar Pajak
+            </div>
+            <div class="example-box">
+                <strong>Contoh:</strong> Harga barang sebelum PPN adalah Rp100.000,00. Jika PPN 11%, maka:<br>
+                PPN = (11/100) × Rp100.000,00 = Rp11.000,00<br>
+                Harga Setelah PPN = Rp100.000,00 + Rp11.000,00 = <strong>Rp111.000,00</strong>
+            </div>
+
+            <h2>H. Rangkuman Rumus Aritmetika Sosial</h2>
+            <table>
+                <tr>
+                    <th>Konsep</th>
+                    <th>Rumus</th>
+                </tr>
+                <tr>
+                    <td>Untung</td>
+                    <td>Harga Jual − Harga Beli</td>
+                </tr>
+                <tr>
+                    <td>Rugi</td>
+                    <td>Harga Beli − Harga Jual</td>
+                </tr>
+                <tr>
+                    <td>Persen Untung</td>
+                    <td>(Untung / Harga Beli) × 100%</td>
+                </tr>
+                <tr>
+                    <td>Persen Rugi</td>
+                    <td>(Rugi / Harga Beli) × 100%</td>
+                </tr>
+                <tr>
+                    <td>Diskon</td>
+                    <td>(% Diskon / 100) × Harga Awal</td>
+                </tr>
+                <tr>
+                    <td>Netto</td>
+                    <td>Bruto − Tara</td>
+                </tr>
+                <tr>
+                    <td>Bunga</td>
+                    <td>(% Bunga / 100) × Modal × Waktu</td>
+                </tr>
+                <tr>
+                    <td>Pajak</td>
+                    <td>(% Pajak / 100) × Dasar Pajak</td>
+                </tr>
+            </table>
+
+            <h2>I. Penerapan Aritmetika Sosial dalam Kehidupan Sehari-hari</h2>
+            <p>Aritmetika sosial sangat relevan dalam kehidupan sehari-hari, antara lain:</p>
+            <ul>
+                <li><strong>Transaksi Jual Beli:</strong> Menghitung untung/rugi saat berdagang</li>
+                <li><strong>Belanja di Pasar/Supermarket:</strong> Memanfaatkan diskon dengan bijak</li>
+                <li><strong>Menabung di Bank:</strong> Menghitung bunga tabungan</li>
+                <li><strong>Menghitung Pajak:</strong> Memahami PPN saat berbelanja</li>
+                <li><strong>Perdagangan Hasil Bumi:</strong> Menghitung netto hasil pertanian</li>
+                <li><strong>Koperasi Syariah:</strong> Menghitung bagi hasil</li>
+                <li><strong>Zakat Perdagangan:</strong> Menghitung zakat 2,5% dari harta niaga</li>
+            </ul>
+
+            <div class="example-box">
+                <strong>Contoh Soal Cerita Terintegrasi:</strong><br>
+                Ibu Fatimah membeli 10 karung beras di gudang dengan bruto masing-masing 50 kg dan tara 2%. 
+                Harga pembelian per kg adalah Rp12.000,00. Ia menjual beras tersebut dengan harga Rp15.000,00 per kg.<br><br>
+                <strong>Penyelesaian:</strong><br>
+                • Bruto total = 10 × 50 kg = 500 kg<br>
+                • Tara = 2% × 500 kg = 10 kg<br>
+                • Netto = 500 kg − 10 kg = 490 kg<br>
+                • Harga Pembelian = 490 kg × Rp12.000,00 = Rp5.880.000,00<br>
+                • Harga Penjualan = 490 kg × Rp15.000,00 = Rp7.350.000,00<br>
+                • Untung = Rp7.350.000,00 − Rp5.880.000,00 = <strong>Rp1.470.000,00</strong><br>
+                • Persen Untung = (1.470.000 / 5.880.000) × 100% = <strong>25%</strong>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Poin Penting untuk Uji Formatif</h3>
+                <ul>
+                    <li>Pahami perbedaan harga pembelian, harga penjualan, untung, dan rugi.</li>
+                    <li>Ingat bahwa persentase untung/rugi selalu dihitung terhadap <strong>harga pembelian</strong>.</li>
+                    <li>Kuasai rumus diskon, bruto, netto, dan tara.</li>
+                    <li>Pahami cara menghitung bunga tunggal dan aplikasinya pada tabungan.</li>
+                    <li>Pahami konsep pajak (PPN, PPh) dan cara menghitungnya.</li>
+                    <li>Mampu menyelesaikan soal cerita yang menggabungkan beberapa konsep aritmetika sosial.</li>
+                    <li>Pahami prinsip perdagangan dalam Islam yang jujur dan bebas riba.</li>
+                </ul>
+                <p style="margin-top: 15px; text-align: center;">
+                    <a href="uji-formatif-6.html" style="display: inline-block; padding: 10px 30px; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 25px; font-weight: 600;">Kerjakan Uji Formatif Bab 6 Sekarang →</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <div class="bottom-nav">
+        <a href="5.html">← Bab Sebelumnya</a>
+        <a href="uji-formatif-6.html">✍️ Uji Formatif Bab 6</a>
+        <a href="7.html">Bab Selanjutnya →</a>
+    </div>
+
+    <footer>
+        <p class="footer-title">Matematika Kelas 7 Semester 1</p>
+        <p>Buku Ajar untuk Madrasah Tsanawiyah</p>
+        <p>© 2026 Weni Rahmelia, S.Pd.I — MTsN 6 Agam</p>
+        <p>Email: <a href="mailto:weni.rahmelia@gmail.com">weni.rahmelia@gmail.com</a></p>
+        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.7;">Hak Cipta Dilindungi</p>
+    </footer>
+
+</body>
+</html>

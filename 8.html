@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 7 - Perbandingan | Matematika Kelas 7 Semester 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f4f7fa; }
+        
+        nav { background: linear-gradient(135deg, #1a73e8, #0d47a1); padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; max-width: 1000px; margin: 0 auto; }
+        nav ul li a { color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 25px; transition: background 0.3s; font-weight: 500; font-size: 0.95rem; }
+        nav ul li a:hover { background: rgba(255,255,255,0.2); }
+
+        .breadcrumb { max-width: 1000px; margin: 20px auto 0; padding: 0 20px; font-size: 0.9rem; color: #666; }
+        .breadcrumb a { color: #1a73e8; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        .chapter-hero { background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%); color: #fff; padding: 60px 20px; text-align: center; }
+        .chapter-hero .chap-label { font-size: 1.2rem; opacity: 0.9; letter-spacing: 2px; margin-bottom: 10px; }
+        .chapter-hero h1 { font-size: 2.5rem; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .chapter-hero .chap-desc { max-width: 700px; margin: 0 auto 25px; font-size: 1.1rem; opacity: 0.9; }
+        
+        .action-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+        .action-buttons a { display: inline-block; padding: 10px 25px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 30px; font-weight: 600; transition: all 0.3s; border: 2px solid transparent; }
+        .action-buttons a:hover { background: #fff; color: #1a73e8; border-color: #fff; }
+        .action-buttons a.primary { background: #fff; color: #1a73e8; }
+        .action-buttons a.primary:hover { background: transparent; color: #fff; border-color: #fff; }
+
+        .content-area { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .content-card { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 30px; }
+        
+        .content-card h2 { color: #0d47a1; font-size: 1.6rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #1a73e8; display: inline-block; }
+        .content-card h3 { color: #1a73e8; font-size: 1.2rem; margin: 25px 0 15px; }
+        .content-card p { margin-bottom: 15px; text-align: justify; font-size: 1.05rem; }
+        .content-card ul, .content-card ol { margin: 15px 0 15px 25px; }
+        .content-card li { margin-bottom: 10px; font-size: 1.02rem; }
+        
+        .math-formula { background: #f8f9fa; padding: 15px; border-left: 4px solid #1a73e8; margin: 20px 0; font-family: 'Courier New', monospace; font-size: 1.1rem; color: #0d47a1; border-radius: 4px; }
+        
+        .info-box { background: #e3f2fd; border: 1px solid #90caf9; padding: 25px; border-radius: 10px; margin-top: 30px; }
+        .info-box h3 { color: #0d47a1; margin-top: 0; display: flex; align-items: center; gap: 10px; }
+        .info-box ul { margin-left: 20px; }
+
+        .example-box { background: #fff8e1; border-left: 4px solid #ffa000; padding: 20px; margin: 20px 0; border-radius: 6px; }
+        .example-box strong { color: #e65100; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        table th { background: #1a73e8; color: #fff; }
+        table tr:nth-child(even) { background: #f9f9f9; }
+
+        .bottom-nav { max-width: 900px; margin: 0 auto 40px; padding: 0 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
+        .bottom-nav a { flex: 1; text-align: center; padding: 15px; background: #fff; color: #1a73e8; text-decoration: none; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); font-weight: 600; transition: all 0.3s; min-width: 200px; }
+        .bottom-nav a:hover { background: #1a73e8; color: #fff; transform: translateY(-2px); }
+
+        footer { background: #0d47a1; color: #fff; text-align: center; padding: 30px 20px; margin-top: 50px; }
+        footer p { margin-bottom: 5px; opacity: 0.9; }
+        footer .footer-title { font-weight: 600; font-size: 1.1rem; opacity: 1; }
+        footer a { color: #90caf9; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .chapter-hero h1 { font-size: 1.8rem; }
+            .content-card { padding: 25px; }
+            .bottom-nav { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#tentang">Tentang Buku</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#penulis">Penulis</a></li>
+            <li><a href="index.html#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="index.html">Beranda</a> | 
+        <a href="index.html#bab">Daftar Bab</a> | 
+        <a href="index.html#penulis">Penulis</a>
+    </div>
+
+    <header class="chapter-hero">
+        <p class="chap-label">BAB 7</p>
+        <h1>Perbandingan</h1>
+        <p class="chap-desc">
+            Memahami konsep perbandingan (rasio), perbandingan senilai, perbandingan berbalik nilai, 
+            skala, serta penerapannya dalam menyelesaikan masalah kehidupan sehari-hari.
+        </p>
+        <div class="action-buttons">
+            <a href="index.html" class="primary">🏠 Beranda</a>
+            <a href="uji-formatif-7.html">📝 Uji Formatif Bab 7</a>
+            <a href="8.html" class="primary">Bab Selanjutnya →</a>
+        </div>
+    </header>
+
+    <main class="content-area">
+        <div class="content-card">
+            <h2>A. Pengertian Perbandingan (Rasio)</h2>
+            <p>
+                <strong>Perbandingan</strong> atau <strong>rasio</strong> adalah hubungan antara dua besaran atau lebih 
+                yang dapat dinyatakan dalam bentuk pembagian. Perbandingan menunjukkan seberapa besar suatu besaran 
+                dibandingkan dengan besaran lainnya.
+            </p>
+            <div class="math-formula">
+                Perbandingan a dan b ditulis: a : b atau a/b<br>
+                (dengan syarat b ≠ 0 dan kedua besaran memiliki satuan yang sama)
+            </div>
+            <p>
+                Dalam Al-Qur'an, konsep perbandingan banyak dijumpai, misalnya dalam pembagian warisan (faraid), 
+                zakat, dan bagian-bagian tertentu. Allah SWT berfirman:
+            </p>
+            <div class="example-box">
+                <em>"Allah mensyariatkan bagimu tentang (pembagian pusaka untuk) anak-anakmu. Yaitu: bahagian seorang anak laki-laki sama dengan bahagian dua orang anak perempuan..."</em> (QS. An-Nisa: 11)
+            </div>
+
+            <h2>B. Menyederhanakan Perbandingan</h2>
+            <p>
+                Perbandingan dapat disederhanakan dengan membagi kedua bilangan dengan <strong>FPB</strong> 
+                (Faktor Persekutuan Terbesar) dari kedua bilangan tersebut.
+            </p>
+            <div class="example-box">
+                <strong>Contoh 1:</strong> Sederhanakan perbandingan 24 : 36<br>
+                FPB dari 24 dan 36 = 12<br>
+                24 : 36 = (24 ÷ 12) : (36 ÷ 12) = <strong>2 : 3</strong><br><br>
+                <strong>Contoh 2:</strong> Sederhanakan perbandingan 45 menit : 1 jam<br>
+                Samakan satuan terlebih dahulu: 1 jam = 60 menit<br>
+                45 : 60 = (45 ÷ 15) : (60 ÷ 15) = <strong>3 : 4</strong>
+            </div>
+            <p><strong>Penting:</strong> Sebelum membandingkan dua besaran, pastikan satuannya sama!</p>
+
+            <h2>C. Perbandingan Senilai (Proporsi Langsung)</h2>
+            <p>
+                <strong>Perbandingan senilai</strong> adalah perbandingan antara dua besaran yang jika satu besaran 
+                bertambah, besaran lainnya juga ikut bertambah (atau sebaliknya) dengan perbandingan yang tetap.
+            </p>
+            <div class="math-formula">
+                Jika a₁/b₁ = a₂/b₂, maka berlaku:<br>
+                a₁ × b₂ = a₂ × b₁ (perkalian silang)
+            </div>
+            <p>Ciri-ciri perbandingan senilai:</p>
+            <ul>
+                <li>Jika banyak barang bertambah, maka harga total juga bertambah</li>
+                <li>Jika jumlah pekerja bertambah, maka hasil kerja juga bertambah (dalam waktu yang sama)</li>
+                <li>Jika jarak bertambah, maka bahan bakar yang dibutuhkan juga bertambah</li>
+            </ul>
+            <div class="example-box">
+                <strong>Contoh:</strong> Harga 5 buku tulis adalah Rp15.000,00. Berapa harga 12 buku tulis?<br><br>
+                <strong>Penyelesaian:</strong><br>
+                5 buku → Rp15.000,00<br>
+                12 buku → x<br><br>
+                Karena perbandingan senilai:<br>
+                5/12 = 15.000/x<br>
+                5x = 12 × 15.000<br>
+                5x = 180.000<br>
+                x = 180.000/5 = <strong>Rp36.000,00</strong><br><br>
+                Jadi, harga 12 buku tulis adalah Rp36.000,00.
+            </div>
+
+            <h2>D. Perbandingan Berbalik Nilai (Proporsi Terbalik)</h2>
+            <p>
+                <strong>Perbandingan berbalik nilai</strong> adalah perbandingan antara dua besaran yang jika satu 
+                besaran bertambah, besaran lainnya justru berkurang (atau sebaliknya).
+            </p>
+            <div class="math-formula">
+                Jika a₁ × b₁ = a₂ × b₂, maka:<br>
+                a₁/a₂ = b₂/b₁ (perbandingan terbalik)
+            </div>
+            <p>Ciri-ciri perbandingan berbalik nilai:</p>
+            <ul>
+                <li>Jika jumlah pekerja bertambah, waktu penyelesaian berkurang</li>
+                <li>Jika kecepatan bertambah, waktu tempuh berkurang</li>
+                <li>Jika banyak hewan bertambah, persediaan makanan habis lebih cepat</li>
+            </ul>
+            <div class="example-box">
+                <strong>Contoh:</strong> Sebuah pekerjaan dapat diselesaikan oleh 12 orang dalam waktu 20 hari. 
+                Agar pekerjaan selesai dalam 15 hari, berapa orang pekerja yang dibutuhkan?<br><br>
+                <strong>Penyelesaian:</strong><br>
+                12 orang → 20 hari<br>
+                x orang → 15 hari<br><br>
+                Karena perbandingan berbalik nilai:<br>
+                12/x = 15/20<br>
+                15x = 12 × 20<br>
+                15x = 240<br>
+                x = 240/15 = <strong>16 orang</strong><br><br>
+                Jadi, dibutuhkan 16 orang pekerja.
+            </div>
+
+            <h2>E. Skala</h2>
+            <p>
+                <strong>Skala</strong> adalah perbandingan antara jarak pada gambar (peta, denah, model) dengan 
+                jarak sebenarnya. Skala banyak digunakan dalam pembuatan peta, denah rumah, dan maket bangunan.
+            </p>
+            <div class="math-formula">
+                Skala = Jarak pada Gambar / Jarak Sebenarnya<br><br>
+                Dari rumus ini dapat diturunkan:<br>
+                Jarak Sebenarnya = Jarak pada Gambar / Skala<br>
+                Jarak pada Gambar = Skala × Jarak Sebenarnya
+            </div>
+            <p><strong>Penting:</strong> Samakan satuan sebelum menghitung skala!</p>
+            <div class="example-box">
+                <strong>Contoh 1:</strong> Jarak dua kota pada peta adalah 8 cm. Jika skala peta 1 : 500.000, 
+                berapa jarak sebenarnya kedua kota tersebut?<br><br>
+                <strong>Penyelesaian:</strong><br>
+                Jarak Sebenarnya = Jarak pada Peta / Skala<br>
+                = 8 cm / (1/500.000)<br>
+                = 8 × 500.000 cm<br>
+                = 4.000.000 cm<br>
+                = 40.000 m<br>
+                = <strong>40 km</strong><br><br>
+                <strong>Contoh 2:</strong> Sebuah rumah memiliki panjang 15 m dan lebar 10 m. Jika akan dibuat 
+                denah dengan skala 1 : 200, berapa ukuran denah rumah?<br><br>
+                <strong>Penyelesaian:</strong><br>
+                Panjang denah = 15 m × (1/200) = 1500 cm × (1/200) = <strong>7,5 cm</strong><br>
+                Lebar denah = 10 m × (1/200) = 1000 cm × (1/200) = <strong>5 cm</strong>
+            </div>
+
+            <h2>F. Perbandingan dalam Pembagian Warisan (Faraid)</h2>
+            <p>
+                Dalam Islam, pembagian warisan diatur secara rinci dalam Al-Qur'an dengan sistem perbandingan 
+                yang adil. Konsep perbandingan sangat penting dalam ilmu faraid (pembagian warisan).
+            </p>
+            <div class="example-box">
+                <strong>Contoh:</strong> Seorang meninggal dunia meninggalkan harta warisan Rp120.000.000,00 
+                dengan ahli waris: 1 orang istri, 2 orang anak laki-laki, dan 1 orang anak perempuan.<br><br>
+                <strong>Penyelesaian (sederhana):</strong><br>
+                Bagian istri = 1/8 × Rp120.000.000,00 = Rp15.000.000,00<br>
+                Sisa = Rp120.000.000,00 − Rp15.000.000,00 = Rp105.000.000,00<br>
+                Bagian anak = 3 anak dengan perbandingan 2 : 1 (laki-laki : perempuan)<br>
+                Total bagian = 2 + 2 + 1 = 5 bagian<br>
+                1 bagian = Rp105.000.000,00 / 5 = Rp21.000.000,00<br>
+                • Anak laki-laki 1 = 2 × Rp21.000.000,00 = Rp42.000.000,00<br>
+                • Anak laki-laki 2 = 2 × Rp21.000.000,00 = Rp42.000.000,00<br>
+                • Anak perempuan = 1 × Rp21.000.000,00 = Rp21.000.000,00
+            </div>
+
+            <h2>G. Rangkuman Rumus Perbandingan</h2>
+            <table>
+                <tr>
+                    <th>Konsep</th>
+                    <th>Rumus</th>
+                    <th>Keterangan</th>
+                </tr>
+                <tr>
+                    <td>Perbandingan</td>
+                    <td>a : b = a/b</td>
+                    <td>Dua besaran dengan satuan sama</td>
+                </tr>
+                <tr>
+                    <td>Perbandingan Senilai</td>
+                    <td>a₁/b₁ = a₂/b₂</td>
+                    <td>Satu naik, yang lain ikut naik</td>
+                </tr>
+                <tr>
+                    <td>Perbandingan Berbalik Nilai</td>
+                    <td>a₁ × b₁ = a₂ × b₂</td>
+                    <td>Satu naik, yang lain turun</td>
+                </tr>
+                <tr>
+                    <td>Skala</td>
+                    <td>Jp / Js</td>
+                    <td>Jp = jarak pada gambar, Js = jarak sebenarnya</td>
+                </tr>
+            </table>
+
+            <h2>H. Penerapan Perbandingan dalam Kehidupan Sehari-hari</h2>
+            <p>Perbandingan sangat relevan dalam kehidupan sehari-hari, antara lain:</p>
+            <ul>
+                <li><strong>Memasak:</strong> Mengikuti resep dengan perbandingan bahan yang tepat (misalnya 2 : 1 : 3 untuk tepung : gula : mentega)</li>
+                <li><strong>Membuat Sirup:</strong> Perbandingan sirup dan air, misalnya 1 : 4</li>
+                <li><strong>Membaca Peta:</strong> Menggunakan skala untuk menghitung jarak sebenarnya</li>
+                <li><strong>Pembagian Zakat:</strong> Zakat fitrah 2,5 kg per jiwa, zakat mal 2,5% dari harta</li>
+                <li><strong>Pembagian Warisan:</strong> Menggunakan sistem faraid dengan perbandingan tertentu</li>
+                <li><strong>Pembagian Hasil Usaha:</strong> Bagi hasil dalam koperasi syariah dengan perbandingan tertentu</li>
+                <li><strong>Konstruksi:</strong> Perbandingan campuran semen, pasir, dan kerikil</li>
+                <li><strong>Fotografi:</strong> Perbandingan aspek rasio gambar (4:3, 16:9, dll.)</li>
+            </ul>
+
+            <div class="example-box">
+                <strong>Contoh Soal Cerita Terintegrasi:</strong><br>
+                Sebuah pondok pesantren memiliki persediaan beras yang cukup untuk 60 santri selama 15 hari. 
+                Karena ada penambahan santri, persediaan beras tersebut habis dalam 12 hari. Berapa banyak 
+                santri tambahan yang datang?<br><br>
+                <strong>Penyelesaian:</strong><br>
+                Ini adalah perbandingan berbalik nilai (banyak santri ↑, waktu habis ↓)<br>
+                60 santri → 15 hari<br>
+                x santri → 12 hari<br><br>
+                60/x = 12/15<br>
+                12x = 60 × 15<br>
+                12x = 900<br>
+                x = 900/12 = 75 santri<br><br>
+                Santri tambahan = 75 − 60 = <strong>15 santri</strong>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Poin Penting untuk Uji Formatif</h3>
+                <ul>
+                    <li>Pahami konsep perbandingan (rasio) dan cara menyederhanakannya menggunakan FPB.</li>
+                    <li>Sebelum membandingkan dua besaran, pastikan satuannya sama!</li>
+                    <li>Bedakan perbandingan senilai (a₁/b₁ = a₂/b₂) dengan perbandingan berbalik nilai (a₁ × b₁ = a₂ × b₂).</li>
+                    <li>Kuasai rumus skala: Skala = Jarak pada Gambar / Jarak Sebenarnya.</li>
+                    <li>Pahami aplikasi perbandingan dalam pembagian warisan (faraid) dan zakat.</li>
+                    <li>Mampu menerjemahkan masalah sehari-hari ke dalam model perbandingan.</li>
+                    <li>Perhatikan kata kunci: "semakin banyak ... semakin sedikit" → berbalik nilai; "semakin banyak ... semakin banyak" → senilai.</li>
+                </ul>
+                <p style="margin-top: 15px; text-align: center;">
+                    <a href="uji-formatif-7.html" style="display: inline-block; padding: 10px 30px; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 25px; font-weight: 600;">Kerjakan Uji Formatif Bab 7 Sekarang →</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <div class="bottom-nav">
+        <a href="6.html">← Bab Sebelumnya</a>
+        <a href="uji-formatif-7.html">✍️ Uji Formatif Bab 7</a>
+        <a href="8.html">Bab Selanjutnya →</a>
+    </div>
+
+    <footer>
+        <p class="footer-title">Matematika Kelas 7 Semester 1</p>
+        <p>Buku Ajar untuk Madrasah Tsanawiyah</p>
+        <p>© 2026 Weni Rahmelia, S.Pd.I — MTsN 6 Agam</p>
+        <p>Email: <a href="mailto:weni.rahmelia@gmail.com">weni.rahmelia@gmail.com</a></p>
+        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.7;">Hak Cipta Dilindungi</p>
+    </footer>
+
+</body>
+</html>

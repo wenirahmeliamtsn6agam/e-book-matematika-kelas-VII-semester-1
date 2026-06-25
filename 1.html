@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1 - Bilangan Bulat | Matematika Kelas 7 Semester 1</title>
+    <style>
+        /* Base styles matching index.html */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f4f7fa; }
+        
+        /* Navigation */
+        nav { background: linear-gradient(135deg, #1a73e8, #0d47a1); padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; max-width: 1000px; margin: 0 auto; }
+        nav ul li a { color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 25px; transition: background 0.3s; font-weight: 500; font-size: 0.95rem; }
+        nav ul li a:hover { background: rgba(255,255,255,0.2); }
+
+        /* Breadcrumb */
+        .breadcrumb { max-width: 1000px; margin: 20px auto 0; padding: 0 20px; font-size: 0.9rem; color: #666; }
+        .breadcrumb a { color: #1a73e8; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        /* Chapter Hero */
+        .chapter-hero { background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%); color: #fff; padding: 60px 20px; text-align: center; }
+        .chapter-hero .chap-label { font-size: 1.2rem; opacity: 0.9; letter-spacing: 2px; margin-bottom: 10px; }
+        .chapter-hero h1 { font-size: 2.5rem; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .chapter-hero .chap-desc { max-width: 700px; margin: 0 auto 25px; font-size: 1.1rem; opacity: 0.9; }
+        
+        /* Action Buttons */
+        .action-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+        .action-buttons a { display: inline-block; padding: 10px 25px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 30px; font-weight: 600; transition: all 0.3s; border: 2px solid transparent; }
+        .action-buttons a:hover { background: #fff; color: #1a73e8; border-color: #fff; }
+        .action-buttons a.primary { background: #fff; color: #1a73e8; }
+        .action-buttons a.primary:hover { background: transparent; color: #fff; border-color: #fff; }
+
+        /* Content Area */
+        .content-area { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .content-card { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 30px; }
+        
+        .content-card h2 { color: #0d47a1; font-size: 1.6rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #1a73e8; display: inline-block; }
+        .content-card h3 { color: #1a73e8; font-size: 1.2rem; margin: 25px 0 15px; }
+        .content-card p { margin-bottom: 15px; text-align: justify; font-size: 1.05rem; }
+        .content-card ul, .content-card ol { margin: 15px 0 15px 25px; }
+        .content-card li { margin-bottom: 10px; font-size: 1.02rem; }
+        
+        .math-formula { background: #f8f9fa; padding: 15px; border-left: 4px solid #1a73e8; margin: 20px 0; font-family: 'Courier New', monospace; font-size: 1.1rem; color: #0d47a1; border-radius: 4px; }
+        
+        .info-box { background: #e3f2fd; border: 1px solid #90caf9; padding: 25px; border-radius: 10px; margin-top: 30px; }
+        .info-box h3 { color: #0d47a1; margin-top: 0; display: flex; align-items: center; gap: 10px; }
+        .info-box ul { margin-left: 20px; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        table th { background: #1a73e8; color: #fff; }
+        table tr:nth-child(even) { background: #f9f9f9; }
+
+        /* Bottom Navigation */
+        .bottom-nav { max-width: 900px; margin: 0 auto 40px; padding: 0 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
+        .bottom-nav a { flex: 1; text-align: center; padding: 15px; background: #fff; color: #1a73e8; text-decoration: none; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); font-weight: 600; transition: all 0.3s; min-width: 200px; }
+        .bottom-nav a:hover { background: #1a73e8; color: #fff; transform: translateY(-2px); }
+
+        /* Footer */
+        footer { background: #0d47a1; color: #fff; text-align: center; padding: 30px 20px; margin-top: 50px; }
+        footer p { margin-bottom: 5px; opacity: 0.9; }
+        footer .footer-title { font-weight: 600; font-size: 1.1rem; opacity: 1; }
+        footer a { color: #90caf9; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .chapter-hero h1 { font-size: 1.8rem; }
+            .content-card { padding: 25px; }
+            .bottom-nav { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#tentang">Tentang Buku</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#penulis">Penulis</a></li>
+            <li><a href="index.html#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Beranda</a> | 
+        <a href="index.html#bab">Daftar Bab</a> | 
+        <a href="index.html#penulis">Penulis</a>
+    </div>
+
+    <!-- Chapter Hero -->
+    <header class="chapter-hero">
+        <p class="chap-label">BAB 1</p>
+        <h1>Bilangan Bulat</h1>
+        <p class="chap-desc">
+            Memahami konsep dasar bilangan bulat, operasi hitung, sifat-sifat, serta penerapannya 
+            dalam menyelesaikan masalah kehidupan sehari-hari.
+        </p>
+        <div class="action-buttons">
+            <a href="index.html" class="primary">🏠 Beranda</a>
+            <a href="uji-formatif-1.html">📝 Uji Formatif Bab 1</a>
+            <a href="2.html" class="primary">Bab Selanjutnya →</a>
+        </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="content-area">
+        <div class="content-card">
+            <h2>A. Pengertian dan Jenis Bilangan Bulat</h2>
+            <p>
+                Bilangan bulat adalah himpunan bilangan yang terdiri dari bilangan bulat negatif, nol, 
+                dan bilangan bulat positif. Himpunan bilangan bulat dilambangkan dengan <strong>Z</strong> 
+                (dari bahasa Jerman <em>Zahlen</em> yang berarti bilangan).
+            </p>
+            <div class="math-formula">
+                Z = { ..., -3, -2, -1, 0, 1, 2, 3, ... }
+            </div>
+            <p>Bilangan bulat dapat dikelompokkan menjadi tiga bagian utama:</p>
+            <ul>
+                <li><strong>Bilangan Bulat Positif:</strong> { 1, 2, 3, 4, ... } sering juga disebut sebagai bilangan asli.</li>
+                <li><strong>Nol:</strong> { 0 } merupakan bilangan netral, bukan positif maupun negatif.</li>
+                <li><strong>Bilangan Bulat Negatif:</strong> { ..., -4, -3, -2, -1 } yaitu lawan dari bilangan asli.</li>
+            </ul>
+            
+            <h3>Garis Bilangan</h3>
+            <p>
+                Garis bilangan adalah representasi visual dari bilangan bulat pada sebuah garis lurus. 
+                Pada garis bilangan, bilangan yang berada di sebelah kanan memiliki nilai yang lebih besar 
+                daripada bilangan di sebelah kirinya.
+            </p>
+            <div class="math-formula">
+                ... -4  -3  -2  -1   0   1   2   3   4 ...
+                <--- (Semakin ke kiri semakin kecil) | (Semakin ke kanan semakin besar) --->
+            </div>
+
+            <h2>B. Membandingkan dan Mengurutkan Bilangan Bulat</h2>
+            <p>
+                Membandingkan dua bilangan bulat berarti menentukan mana bilangan yang lebih besar atau lebih kecil. 
+                Simbol yang digunakan adalah:
+            </p>
+            <ul>
+                <li><strong>></strong> : lebih besar</li>
+                <li><strong><</strong> : lebih kecil</li>
+                <li><strong>=</strong> : sama dengan</li>
+            </ul>
+            <p><strong>Contoh:</strong></p>
+            <ul>
+                <li>5 > 2 (5 lebih besar dari 2)</li>
+                <li>-3 < 1 (-3 lebih kecil dari 1)</li>
+                <li>-5 < -2 (-5 lebih kecil dari -2 karena -5 berada di sebelah kiri -2 pada garis bilangan)</li>
+            </ul>
+            <p>
+                Mengurutkan bilangan bulat dapat dilakukan dari yang terkecil ke terbesar, atau sebaliknya. 
+                Caranya adalah dengan menempatkan bilangan-bilangan tersebut pada garis bilangan.
+            </p>
+
+            <h2>C. Operasi Hitung Bilangan Bulat</h2>
+            <h3>1. Penjumlahan dan Pengurangan</h3>
+            <p>
+                Operasi penjumlahan dan pengurangan dapat menggunakan bantuan garis bilangan atau 
+                aturan tanda. Pengurangan bilangan bulat dapat diubah menjadi operasi penjumlahan 
+                dengan menambahkan lawan dari bilangan pengurang.
+            </p>
+            <div class="math-formula">
+                a - b = a + (-b)<br>
+                a - (-b) = a + b
+            </div>
+
+            <h3>2. Perkalian dan Pembagian</h3>
+            <p>Aturan tanda pada perkalian dan pembagian bilangan bulat adalah sebagai berikut:</p>
+            <table>
+                <tr>
+                    <th>Operasi</th>
+                    <th>Aturan Tanda</th>
+                    <th>Contoh</th>
+                </tr>
+                <tr>
+                    <td>Positif x Positif</td>
+                    <td>(+) x (+) = (+)</td>
+                    <td>4 x 5 = 20</td>
+                </tr>
+                <tr>
+                    <td>Negatif x Negatif</td>
+                    <td>(-) x (-) = (+)</td>
+                    <td>-3 x -4 = 12</td>
+                </tr>
+                <tr>
+                    <td>Positif x Negatif</td>
+                    <td>(+) x (-) = (-)</td>
+                    <td>2 x -6 = -12</td>
+                </tr>
+                <tr>
+                    <td>Negatif x Positif</td>
+                    <td>(-) x (+) = (-)</td>
+                    <td>-7 x 3 = -21</td>
+                </tr>
+            </table>
+            <p>Aturan yang sama berlaku untuk operasi pembagian.</p>
+
+            <h3>3. Sifat-Sifat Operasi Hitung</h3>
+            <ul>
+                <li><strong>Sifat Komutatif (Pertukaran):</strong> a + b = b + a dan a x b = b x a</li>
+                <li><strong>Sifat Asosiatif (Pengelompokan):</strong> (a + b) + c = a + (b + c)</li>
+                <li><strong>Sifat Distributif (Penyebaran):</strong> a x (b + c) = (a x b) + (a x c)</li>
+            </ul>
+
+            <h2>D. Pemangkatan dan Akar Kuadrat Bilangan Bulat</h2>
+            <p>
+                Pemangkatan dua (kuadrat) dari suatu bilangan bulat adalah mengalikan bilangan tersebut dengan dirinya sendiri.
+            </p>
+            <div class="math-formula">
+                a² = a x a<br>
+                Contoh: 5² = 5 x 5 = 25
+            </div>
+            <p>
+                Akar kuadrat adalah kebalikan dari pemangkatan dua. Jika b² = a, maka √a = b.
+            </p>
+            <div class="math-formula">
+                √25 = 5, karena 5² = 25
+            </div>
+
+            <h2>E. Penerapan Bilangan Bulat dalam Kehidupan Sehari-hari</h2>
+            <p>Bilangan bulat banyak digunakan dalam kehidupan sehari-hari, antara lain:</p>
+            <ul>
+                <li><strong>Suhu Udara:</strong> Suhu di bawah nol derajat Celcius dinyatakan dengan bilangan bulat negatif. Contoh: -5°C.</li>
+                <li><strong>Kedalaman dan Ketinggian:</strong> Permukaan laut ditetapkan sebagai titik nol (0). Ketinggian di atas permukaan laut menggunakan bilangan positif, sedangkan kedalaman di bawah permukaan laut menggunakan bilangan negatif.</li>
+                <li><strong>Skor Lomba:</strong> Jawaban benar diberi skor positif, jawaban salah diberi skor negatif, dan tidak menjawab diberi skor 0.</li>
+            </ul>
+            <p><strong>Contoh Soal Cerita:</strong></p>
+            <p>
+                Sebuah kapal selam menyelam di kedalaman 50 meter di bawah permukaan laut. Kapal tersebut 
+                kemudian turun lagi sejauh 20 meter. Berapa meter kedalaman kapal selam sekarang dari permukaan laut?
+            </p>
+            <p><strong>Penyelesaian:</strong></p>
+            <div class="math-formula">
+                Posisi awal = -50 meter<br>
+                Turun lagi = -20 meter<br>
+                Posisi akhir = -50 + (-20) = -70 meter.<br>
+                Jadi, kedalaman kapal selam sekarang adalah 70 meter di bawah permukaan laut.
+            </div>
+
+            <!-- Poin Penting untuk Ujian / Uji Formatif -->
+            <div class="info-box">
+                <h3>💡 Poin Penting untuk Uji Formatif</h3>
+                <ul>
+                    <li>Pahami konsep garis bilangan dan cara membandingkan serta mengurutkan bilangan bulat.</li>
+                    <li>Hafalkan aturan tanda pada operasi perkalian dan pembagian bilangan bulat.</li>
+                    <li>Kuasai sifat komutatif, asosiatif, dan distributif untuk mempermudah perhitungan.</li>
+                    <li>Perhatikan urutan operasi hitung campuran: dahulukan operasi dalam kurung, kemudian pangkat/akar, lalu kali/bagi, dan terakhir tambah/kurang.</li>
+                    <li>Mampu menerjemahkan masalah sehari-hari (suhu, kedalaman, skor) ke dalam model matematika bilangan bulat.</li>
+                </ul>
+                <p style="margin-top: 15px; text-align: center;">
+                    <a href="uji-formatif-1.html" style="display: inline-block; padding: 10px 30px; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 25px; font-weight: 600;">Kerjakan Uji Formatif Bab 1 Sekarang →</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <a href="index.html">🏠 Kembali ke Beranda</a>
+        <a href="uji-formatif-1.html">✍️ Uji Formatif Bab 1</a>
+        <a href="2.html">Bab Selanjutnya →</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-title">Matematika Kelas 7 Semester 1</p>
+        <p>Buku Ajar untuk Madrasah Tsanawiyah</p>
+        <p>© 2026 Weni Rahmelia, S.Pd.I — MTsN 6 Agam</p>
+        <p>Email: <a href="mailto:weni.rahmelia@gmail.com">weni.rahmelia@gmail.com</a></p>
+        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.7;">Hak Cipta Dilindungi</p>
+    </footer>
+
+</body>
+</html>

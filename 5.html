@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 4 - Himpunan | Matematika Kelas 7 Semester 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f4f7fa; }
+        
+        nav { background: linear-gradient(135deg, #1a73e8, #0d47a1); padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+        nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; max-width: 1000px; margin: 0 auto; }
+        nav ul li a { color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 25px; transition: background 0.3s; font-weight: 500; font-size: 0.95rem; }
+        nav ul li a:hover { background: rgba(255,255,255,0.2); }
+
+        .breadcrumb { max-width: 1000px; margin: 20px auto 0; padding: 0 20px; font-size: 0.9rem; color: #666; }
+        .breadcrumb a { color: #1a73e8; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        .chapter-hero { background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%); color: #fff; padding: 60px 20px; text-align: center; }
+        .chapter-hero .chap-label { font-size: 1.2rem; opacity: 0.9; letter-spacing: 2px; margin-bottom: 10px; }
+        .chapter-hero h1 { font-size: 2.5rem; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .chapter-hero .chap-desc { max-width: 700px; margin: 0 auto 25px; font-size: 1.1rem; opacity: 0.9; }
+        
+        .action-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+        .action-buttons a { display: inline-block; padding: 10px 25px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 30px; font-weight: 600; transition: all 0.3s; border: 2px solid transparent; }
+        .action-buttons a:hover { background: #fff; color: #1a73e8; border-color: #fff; }
+        .action-buttons a.primary { background: #fff; color: #1a73e8; }
+        .action-buttons a.primary:hover { background: transparent; color: #fff; border-color: #fff; }
+
+        .content-area { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .content-card { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 30px; }
+        
+        .content-card h2 { color: #0d47a1; font-size: 1.6rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #1a73e8; display: inline-block; }
+        .content-card h3 { color: #1a73e8; font-size: 1.2rem; margin: 25px 0 15px; }
+        .content-card p { margin-bottom: 15px; text-align: justify; font-size: 1.05rem; }
+        .content-card ul, .content-card ol { margin: 15px 0 15px 25px; }
+        .content-card li { margin-bottom: 10px; font-size: 1.02rem; }
+        
+        .math-formula { background: #f8f9fa; padding: 15px; border-left: 4px solid #1a73e8; margin: 20px 0; font-family: 'Courier New', monospace; font-size: 1.1rem; color: #0d47a1; border-radius: 4px; }
+        
+        .info-box { background: #e3f2fd; border: 1px solid #90caf9; padding: 25px; border-radius: 10px; margin-top: 30px; }
+        .info-box h3 { color: #0d47a1; margin-top: 0; display: flex; align-items: center; gap: 10px; }
+        .info-box ul { margin-left: 20px; }
+
+        .example-box { background: #fff8e1; border-left: 4px solid #ffa000; padding: 20px; margin: 20px 0; border-radius: 6px; }
+        .example-box strong { color: #e65100; }
+
+        .venn-diagram { background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: center; font-style: italic; color: #555; border: 1px dashed #1a73e8; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        table th { background: #1a73e8; color: #fff; }
+        table tr:nth-child(even) { background: #f9f9f9; }
+
+        .bottom-nav { max-width: 900px; margin: 0 auto 40px; padding: 0 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
+        .bottom-nav a { flex: 1; text-align: center; padding: 15px; background: #fff; color: #1a73e8; text-decoration: none; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); font-weight: 600; transition: all 0.3s; min-width: 200px; }
+        .bottom-nav a:hover { background: #1a73e8; color: #fff; transform: translateY(-2px); }
+
+        footer { background: #0d47a1; color: #fff; text-align: center; padding: 30px 20px; margin-top: 50px; }
+        footer p { margin-bottom: 5px; opacity: 0.9; }
+        footer .footer-title { font-weight: 600; font-size: 1.1rem; opacity: 1; }
+        footer a { color: #90caf9; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .chapter-hero h1 { font-size: 1.8rem; }
+            .content-card { padding: 25px; }
+            .bottom-nav { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#tentang">Tentang Buku</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#penulis">Penulis</a></li>
+            <li><a href="index.html#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="index.html">Beranda</a> | 
+        <a href="index.html#bab">Daftar Bab</a> | 
+        <a href="index.html#penulis">Penulis</a>
+    </div>
+
+    <header class="chapter-hero">
+        <p class="chap-label">BAB 4</p>
+        <h1>Himpunan</h1>
+        <p class="chap-desc">
+            Memahami konsep himpunan, notasi dan anggota himpunan, himpunan bagian, 
+            operasi himpunan (irisan, gabungan, komplemen, selisih), serta penerapannya 
+            melalui diagram Venn dalam menyelesaikan masalah kehidupan sehari-hari.
+        </p>
+        <div class="action-buttons">
+            <a href="index.html" class="primary">🏠 Beranda</a>
+            <a href="uji-formatif-4.html">📝 Uji Formatif Bab 4</a>
+            <a href="5.html" class="primary">Bab Selanjutnya →</a>
+        </div>
+    </header>
+
+    <main class="content-area">
+        <div class="content-card">
+            <h2>A. Pengertian Himpunan</h2>
+            <p>
+                <strong>Himpunan</strong> adalah kumpulan benda atau objek yang didefinisikan (dapat dibedakan) 
+                dengan jelas dan dianggap sebagai satu kesatuan. Objek-objek yang termasuk dalam himpunan 
+                disebut <strong>anggota</strong> atau <strong>elemen</strong> himpunan.
+            </p>
+            <p>
+                Suatu kumpulan dapat disebut himpunan jika memenuhi tiga syarat berikut:
+            </p>
+            <ul>
+                <li><strong>Terdefinisi dengan jelas (well-defined):</strong> Kriteria keanggotaannya pasti, tidak ambigu.</li>
+                <li><strong>Benda-bendanya berbeda (distinct):</strong> Setiap anggota hanya muncul satu kali.</li>
+                <li><strong>Tidak memperhatikan urutan (unordered):</strong> Urutan anggota tidak mempengaruhi himpunan.</li>
+            </ul>
+
+            <div class="example-box">
+                <strong>Contoh:</strong><br>
+                ✅ <em>Kumpulan bilangan bulat kurang dari 5</em> → HIMPUNAN (anggotanya: 0, 1, 2, 3, 4 atau ..., -2, -1, 0, 1, 2, 3, 4)<br>
+                ✅ <em>Kumpulan warna pelangi</em> → HIMPUNAN (merah, jingga, kuning, hijau, biru, nila, ungu)<br>
+                ❌ <em>Kumpulan makanan enak</em> → BUKAN HIMPUNAN (kriteria "enak" subjektif, tidak jelas)<br>
+                ❌ <em>Kumpulan bunga yang indah</em> → BUKAN HIMPUNAN (kriteria "indah" relatif)
+            </div>
+
+            <h2>B. Notasi dan Anggota Himpunan</h2>
+            <p>
+                Himpunan biasanya dilambangkan dengan huruf kapital (A, B, C, ...), sedangkan anggotanya 
+                ditulis di dalam kurung kurawal { }. Simbol <strong>∈</strong> berarti "anggota dari" dan 
+                <strong>∉</strong> berarti "bukan anggota dari".
+            </p>
+            <div class="math-formula">
+                Jika A = {1, 2, 3, 4, 5}, maka:<br>
+                • 3 ∈ A (3 adalah anggota A)<br>
+                • 6 ∉ A (6 bukan anggota A)<br>
+                • n(A) = 5 (banyak anggota A = 5)
+            </div>
+
+            <h3>Cara Menyatakan Himpunan</h3>
+            <ul>
+                <li><strong>Enumerasi (Mendaftar):</strong> Menuliskan semua anggota di dalam kurung kurawal.<br>
+                    Contoh: A = {1, 2, 3, 4, 5}</li>
+                <li><strong>Deskripsi (Kata-kata):</strong> Menyebutkan sifat-sifat anggotanya.<br>
+                    Contoh: A = himpunan lima bilangan asli pertama</li>
+                <li><strong>Notasi Pembentuk Himpunan:</strong> Menggunakan variabel dan syarat keanggotaan.<br>
+                    Contoh: A = {x | x ∈ bilangan asli, x ≤ 5}</li>
+            </ul>
+
+            <h2>C. Jenis-Jenis Himpunan</h2>
+            <h3>1. Himpunan Kosong</h3>
+            <p>
+                Himpunan yang tidak memiliki anggota, dilambangkan dengan <strong>{ }</strong> atau <strong>∅</strong>. 
+                Banyak anggotanya = 0.
+            </p>
+            <div class="example-box">
+                <strong>Contoh:</strong><br>
+                • P = {bilangan prima antara 7 dan 11} → P = ∅ (karena tidak ada bilangan prima di antara 7 dan 11)<br>
+                • Q = {nama hari yang diawali huruf Z} → Q = ∅
+            </div>
+
+            <h3>2. Himpunan Semesta (Universal)</h3>
+            <p>
+                Himpunan yang memuat semua objek yang sedang dibicarakan, dilambangkan dengan <strong>S</strong> atau <strong>U</strong>.
+            </p>
+            <div class="example-box">
+                <strong>Contoh:</strong><br>
+                • Jika A = {2, 3, 5}, maka semesta yang mungkin:<br>
+                &nbsp;&nbsp;- S = {bilangan asli}<br>
+                &nbsp;&nbsp;- S = {bilangan bulat}<br>
+                &nbsp;&nbsp;- S = {bilangan prima} ← TIDAK BISA karena 2, 3, 5 adalah prima, tapi himpunan ini harus memuat semua kemungkinan yang dibicarakan
+            </div>
+
+            <h3>3. Himpunan Bagian (Subset)</h3>
+            <p>
+                Himpunan A disebut <strong>himpunan bagian</strong> dari B (ditulis A ⊂ B) jika setiap anggota A 
+                juga merupakan anggota B.
+            </p>
+            <div class="math-formula">
+                A ⊂ B ⟺ untuk setiap x, jika x ∈ A maka x ∈ B
+            </div>
+            <div class="example-box">
+                <strong>Contoh:</strong> Jika B = {1, 2, 3}, maka himpunan bagiannya:<br>
+                { }, {1}, {2}, {3}, {1, 2}, {1, 3}, {2, 3}, {1, 2, 3}<br>
+                Banyaknya himpunan bagian = 2ⁿ = 2³ = 8
+            </div>
+            <p><strong>Rumus:</strong> Jika n(A) = n, maka banyak himpunan bagian dari A = <strong>2ⁿ</strong></p>
+
+            <h3>4. Himpunan Sama dan Himpunan Ekuivalen</h3>
+            <ul>
+                <li><strong>Himpunan Sama:</strong> A = B jika setiap anggota A juga anggota B, dan sebaliknya.</li>
+                <li><strong>Himpunan Ekuivalen:</strong> A ~ B jika banyak anggota A sama dengan banyak anggota B (n(A) = n(B)).</li>
+            </ul>
+
+            <h2>D. Diagram Venn</h2>
+            <p>
+                <strong>Diagram Venn</strong> adalah gambar yang digunakan untuk menyatakan hubungan antar himpunan. 
+                Himpunan semesta digambarkan sebagai persegi panjang, sedangkan himpunan-himpunan lain digambarkan 
+                sebagai lingkaran di dalamnya.
+            </p>
+            <div class="venn-diagram">
+                [Bayangkan persegi panjang sebagai S (semesta), dengan dua lingkaran A dan B di dalamnya yang saling beririsan]
+            </div>
+            <p>Langkah-langkah menggambar diagram Venn:</p>
+            <ol>
+                <li>Gambar persegi panjang sebagai himpunan semesta (S).</li>
+                <li>Tentukan himpunan-himpunan yang akan digambar.</li>
+                <li>Tempatkan anggota yang menjadi irisan di tengah (perpotongan lingkaran).</li>
+                <li>Tempatkan anggota yang hanya milik satu himpunan di luar irisan.</li>
+                <li>Tempatkan anggota yang bukan milik himpunan manapun di luar lingkaran (tapi dalam persegi panjang).</li>
+            </ol>
+
+            <h2>E. Operasi Himpunan</h2>
+            <h3>1. Irisan (Intersection) — A ∩ B</h3>
+            <p>
+                Irisan himpunan A dan B adalah himpunan yang anggotanya merupakan anggota A <strong>dan</strong> anggota B.
+            </p>
+            <div class="math-formula">
+                A ∩ B = {x | x ∈ A dan x ∈ B}<br>
+                Contoh: A = {1, 2, 3, 4}, B = {3, 4, 5, 6}<br>
+                A ∩ B = {3, 4}
+            </div>
+
+            <h3>2. Gabungan (Union) — A ∪ B</h3>
+            <p>
+                Gabungan himpunan A dan B adalah himpunan yang anggotanya merupakan anggota A <strong>atau</strong> anggota B.
+            </p>
+            <div class="math-formula">
+                A ∪ B = {x | x ∈ A atau x ∈ B}<br>
+                Contoh: A = {1, 2, 3}, B = {3, 4, 5}<br>
+                A ∪ B = {1, 2, 3, 4, 5}
+            </div>
+
+            <h3>3. Komplemen — Aᶜ</h3>
+            <p>
+                Komplemen himpunan A adalah himpunan anggota semesta yang <strong>bukan</strong> anggota A.
+            </p>
+            <div class="math-formula">
+                Aᶜ = {x | x ∈ S dan x ∉ A}<br>
+                Contoh: S = {1, 2, 3, 4, 5, 6}, A = {2, 4}<br>
+                Aᶜ = {1, 3, 5, 6}
+            </div>
+
+            <h3>4. Selisih — A − B</h3>
+            <p>
+                Selisih A dan B adalah himpunan anggota A yang <strong>bukan</strong> anggota B.
+            </p>
+            <div class="math-formula">
+                A − B = {x | x ∈ A dan x ∉ B} = A ∩ Bᶜ<br>
+                Contoh: A = {1, 2, 3, 4}, B = {3, 4, 5}<br>
+                A − B = {1, 2}
+            </div>
+
+            <h3>Rangkuman Operasi Himpunan</h3>
+            <table>
+                <tr>
+                    <th>Operasi</th>
+                    <th>Notasi</th>
+                    <th>Definisi</th>
+                    <th>Contoh</th>
+                </tr>
+                <tr>
+                    <td>Irisan</td>
+                    <td>A ∩ B</td>
+                    <td>Anggota A DAN B</td>
+                    <td>{1,2,3} ∩ {2,3,4} = {2,3}</td>
+                </tr>
+                <tr>
+                    <td>Gabungan</td>
+                    <td>A ∪ B</td>
+                    <td>Anggota A ATAU B</td>
+                    <td>{1,2} ∪ {2,3} = {1,2,3}</td>
+                </tr>
+                <tr>
+                    <td>Komplemen</td>
+                    <td>Aᶜ</td>
+                    <td>Bukan anggota A</td>
+                    <td>S={1,2,3,4}, A={1,3} → Aᶜ={2,4}</td>
+                </tr>
+                <tr>
+                    <td>Selisih</td>
+                    <td>A − B</td>
+                    <td>Anggota A, bukan B</td>
+                    <td>{1,2,3} − {2} = {1,3}</td>
+                </tr>
+            </table>
+
+            <h2>F. Banyak Anggota Himpunan (Rumus Inklusi-Eksklusi)</h2>
+            <p>Untuk dua himpunan A dan B:</p>
+            <div class="math-formula">
+                n(A ∪ B) = n(A) + n(B) − n(A ∩ B)<br>
+                n(A ∩ B) = n(A) + n(B) − n(A ∪ B)
+            </div>
+            <div class="example-box">
+                <strong>Contoh:</strong> Dari 40 siswa, 25 siswa suka sepak bola, 20 siswa suka bola voli, dan 10 siswa suka keduanya.<br>
+                Banyak siswa yang suka sepak bola <strong>atau</strong> bola voli:<br>
+                n(A ∪ B) = 25 + 20 − 10 = 35 siswa<br>
+                Banyak siswa yang tidak suka keduanya = 40 − 35 = 5 siswa
+            </div>
+
+            <h2>G. Penerapan Himpunan dalam Kehidupan Sehari-hari</h2>
+            <p>Konsep himpunan banyak digunakan dalam berbagai bidang:</p>
+            <ul>
+                <li><strong>Klasifikasi Makhluk Hidup:</strong> Pengelompokan hewan berdasarkan jenis (mamalia, aves, reptil, dll.)</li>
+                <li><strong>Pengelompokan Data:</strong> Dalam statistik dan riset, data dikelompokkan berdasarkan kategori</li>
+                <li><strong>Database Komputer:</strong> Query SQL menggunakan operasi himpunan (UNION, INTERSECT, MINUS)</li>
+                <li><strong>Logika Matematika:</strong> Dasar pembuktian dalam matematika dan ilmu komputer</li>
+                <li><strong>Pengelompokan Zakat:</strong> Zakat fitrah, zakat mal, zakat profesi, dll.</li>
+            </ul>
+
+            <div class="example-box">
+                <strong>Contoh Soal Cerita:</strong><br>
+                Di sebuah kelas VII, terdapat 35 siswa. 20 siswa gemar membaca, 15 siswa gemar menulis, 
+                dan 8 siswa gemar keduanya.<br><br>
+                <strong>Penyelesaian:</strong><br>
+                Misal: A = himpunan siswa gemar membaca, B = himpunan siswa gemar menulis<br>
+                • n(A) = 20, n(B) = 15, n(A ∩ B) = 8<br>
+                • Siswa gemar membaca saja = n(A) − n(A ∩ B) = 20 − 8 = 12 siswa<br>
+                • Siswa gemar menulis saja = n(B) − n(A ∩ B) = 15 − 8 = 7 siswa<br>
+                • Siswa gemar membaca atau menulis = n(A ∪ B) = 20 + 15 − 8 = 27 siswa<br>
+                • Siswa tidak gemar keduanya = 35 − 27 = 8 siswa
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Poin Penting untuk Uji Formatif</h3>
+                <ul>
+                    <li>Pahami syarat suatu kumpulan dapat disebut himpunan: terdefinisi jelas, anggota berbeda, tidak memperhatikan urutan.</li>
+                    <li>Kuasai notasi himpunan: ∈ (anggota), ∉ (bukan anggota), ⊂ (himpunan bagian), ∅ (himpunan kosong).</li>
+                    <li>Ingat rumus banyak himpunan bagian: 2ⁿ, dengan n = banyak anggota himpunan.</li>
+                    <li>Kuasai empat operasi himpunan: irisan (∩), gabungan (∪), komplemen (ᶜ), dan selisih (−).</li>
+                    <li>Mampu menggambar dan membaca diagram Venn dengan benar.</li>
+                    <li>Gunakan rumus inklusi-eksklusi: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).</li>
+                    <li>Mampu menerjemahkan masalah sehari-hari ke dalam model himpunan.</li>
+                </ul>
+                <p style="margin-top: 15px; text-align: center;">
+                    <a href="uji-formatif-4.html" style="display: inline-block; padding: 10px 30px; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 25px; font-weight: 600;">Kerjakan Uji Formatif Bab 4 Sekarang →</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <div class="bottom-nav">
+        <a href="3.html">← Bab Sebelumnya</a>
+        <a href="uji-formatif-4.html">✍️ Uji Formatif Bab 4</a>
+        <a href="5.html">Bab Selanjutnya →</a>
+    </div>
+
+    <footer>
+        <p class="footer-title">Matematika Kelas 7 Semester 1</p>
+        <p>Buku Ajar untuk Madrasah Tsanawiyah</p>
+        <p>© 2026 Weni Rahmelia, S.Pd.I — MTsN 6 Agam</p>
+        <p>Email: <a href="mailto:weni.rahmelia@gmail.com">weni.rahmelia@gmail.com</a></p>
+        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.7;">Hak Cipta Dilindungi</p>
+    </footer>
+
+</body>
+</html>
